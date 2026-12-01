@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoachFitPRO | Panel del Gimnasio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --bg: #0f172a;
+      --bg-dark: #090d16;
+      --surface: #1e293b;
+      --surface-2: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #062118;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .brand h1 { font-size: 16px; font-weight: 800; }
+    .brand span { font-size: 12px; color: var(--text-muted); display: block; }
+
+    .gym-select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Pestañas */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 2px solid transparent;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--surface-2);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 60px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #062118;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 12px;
+      width: auto;
+      margin-top: 0;
+      border-radius: 8px;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--surface-2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-wa {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    /* Listas */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .item {
+      background: var(--bg);
+      border: 1px solid var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .thumb {
+      width: 56px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .item-title { font-weight: 700; font-size: 14px; }
+    .item-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #062118;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">CF</div>
+        <div>
+          <h1>CoachFitPRO — Panel del Gimnasio</h1>
+          <span>Gestiona tus clientes, rutinas y biblioteca de ejercicios</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="adminGymSlug" class="gym-select" title="Marca blanca para los links">
+          <option value="default">Marca: CoachFitPRO</option>
+          <option value="titan">Marca: Titan Gym Bogotá</option>
+          <option value="aura">Marca: Aura Fitness Studio</option>
+          <option value="iron">Marca: IronBox Club</option>
+        </select>
+        <a href="./index.html" target="_blank" class="btn btn-sm btn-outline" style="text-decoration:none;">Ver App →</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-clients">👥 1. Clientes y Rutinas</button>
+      <button type="button" class="tab-btn" data-tab="tab-exercises">🏋️‍♂️ 2. Biblioteca de Ejercicios</button>
+    </div>
+
+    <!-- PESTAÑA 1: CLIENTES Y RUTINAS PERSONALIZADAS -->
+    <div id="tab-clients" class="panel active">
+      <div class="grid-2">
+        <!-- Columna Izquierda: Crear y Listar Clientes -->
+        <div>
+          <div class="card">
+            <h2>➕ Nuevo Cliente (Alumno que paga)</h2>
+            <form id="formClient">
+              <label>Nombre completo</label>
+              <input type="text" id="cliName" required placeholder="Ej: Juan Pérez" />
+
+              <div class="row-2">
+                <div>
+                  <label>WhatsApp (con 57)</label>
+                  <input type="text" id="cliPhone" placeholder="Ej: 573001234567" />
+                </div>
+                <div>
+                  <label>Objetivo</label>
+                  <input type="text" id="cliGoal" placeholder="Ej: Ganar masa" value="Mejorar condición física" />
+                </div>
+              </div>
+
+              <label>Dolores o cuidados especiales</label>
+              <input type="text" id="cliPains" placeholder="Ej: Rodilla derecha / Todo bien" value="Todo bien" />
+
+              <button type="submit" class="btn" id="btnSaveClient">Crear Cliente y Generar Link</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>📋 Tus Clientes Activos <span class="badge" id="clientsCount">0</span></h2>
+            <div class="list" id="clientsList">
+              <div class="item-sub">Cargando clientes...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Armador de Rutina del Cliente Seleccionado -->
+        <div>
+          <div class="card" id="routineBuilderCard">
+            <h2 id="builderTitle">🎯 Selecciona un cliente para armar su rutina</h2>
+            <div id="builderEmpty" class="item-sub">
+              Haz clic en <strong>"Rutina"</strong> en cualquiera de tus clientes a la izquierda para asignarle ejercicios por día y enviarle su link personal por WhatsApp.
+            </div>
+
+            <div id="builderContent" style="display:none;">
+              <div style="background: var(--bg); padding: 12px; border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--primary);">
+                <div style="font-size:12px; color:var(--text-muted);">ENLACE PERSONAL DEL ALUMNO</div>
+                <div id="clientPersonalUrl" style="font-size:12px; word-break:break-all; color:var(--primary); margin:4px 0 10px; font-weight:700;"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-outline" id="btnCopyClientLink">📋 Copiar Link</button>
+                  <a id="btnSendWa" href="#" target="_blank" class="btn btn-sm btn-wa" style="text-decoration:none;">📲 Enviar por WhatsApp</a>
+                </div>
+              </div>
+
+              <form id="formAddRoutineEx" style="border-bottom:1px solid var(--surface-2); padding-bottom:14px; margin-bottom:14px;">
+                <label>Día de la rutina</label>
+                <input type="text" id="rtDay" value="Día 1 - Tren Superior" placeholder="Ej: Día 1 - Pierna y Glúteos" required />
+
+                <label>Elegir ejercicio de tu biblioteca</label>
+                <select id="rtExerciseSelect" required></select>
+
+                <div class="row-3">
+                  <div>
+                    <label>Series</label>
+                    <input type="number" id="rtSets" value="3" min="1" max="10" required />
+                  </div>
+                  <div>
+                    <label>Reps / Tiempo</label>
+                    <input type="text" id="rtReps" value="12 reps" required />
+                  </div>
+                  <div>
+                    <label>Descanso (seg)</label>
+                    <input type="number" id="rtRest" value="60" min="10" max="300" required />
+                  </div>
+                </div>
+
+                <label>Nota opcional del entrenador</label>
+                <input type="text" id="rtNote" placeholder="Ej: Controla la bajada en 3 segundos" />
+
+                <button type="submit" class="btn">+ Agregar Ejercicio a esta Rutina</button>
+              </form>
+
+              <h3 style="font-size:14px; margin-bottom:10px; color:var(--text-muted);">EJERCICIOS ASIGNADOS</h3>
+              <div class="list" id="clientRoutineList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA 2: BIBLIOTECA DE EJERCICIOS CON SUBIDA DE FOTOS -->
+    <div id="tab-exercises" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📸 Subir Nuevo Ejercicio a la Biblioteca</h2>
+          <form id="formExercise">
+            <label>Nombre del ejercicio</label>
+            <input type="text" id="exName" required placeholder="Ej: Press Inclinado con Mancuernas" />
+
+            <div class="row-2">
+              <div>
+                <label>Disciplina / Modo</label>
+                <select id="exMode">
+                  <option value="gimnasio">🏋️‍♂️ Gimnasio / Pesas</option>
+                  <option value="militar">🪖 Calistenia Militar</option>
+                  <option value="calistenia">🤸‍♂️ Calistenia Tradicional</option>
+                  <option value="boxeo">🥊 Boxeo / Cardio</option>
+                  <option value="yoga">🧘‍♂️ Yoga y Movilidad</option>
+                  <option value="adaptada">♿ Movilidad Adaptada</option>
+                  <option value="calentamiento">🔥 Calentamiento</option>
+                  <option value="estiramiento">🌿 Estiramiento</option>
+                </select>
+              </div>
+              <div>
+                <label>Grupo muscular</label>
+                <input type="text" id="exMuscle" value="Cuerpo completo" placeholder="Ej: Pecho, Piernas..." />
+              </div>
+            </div>
+
+            <label>Foto real del ejercicio (Sube desde tu PC o celular)</label>
+            <input type="file" id="exPhotoFile" accept="image/*" />
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">O si ya tienes una URL de imagen, pégala aquí:</div>
+            <input type="text" id="exPhotoUrl" placeholder="Ej: img/pesas.jpg o https://..." style="margin-top:4px;" />
+
+            <div class="row-3">
+              <div>
+                <label>Meta base</label>
+                <input type="text" id="exReps" value="12 reps" />
+              </div>
+              <div>
+                <label>Descanso (seg)</label>
+                <input type="number" id="exRest" value="45" />
+              </div>
+              <div>
+                <label>¿Usa peso (kg)?</label>
+                <select id="exWeight">
+                  <option value="true">Sí</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+            </div>
+
+            <label>1. Ponte así (Posición inicial)</label>
+            <textarea id="exPos" required placeholder="Ej: Acostado en banco inclinado, pies firmes en el piso."></textarea>
+
+            <label>2. El movimiento (Ejecución)</label>
+            <textarea id="exMov" required placeholder="Ej: Baja controlado hasta el pecho y empuja arriba."></textarea>
+
+            <label>💡 Tip del Coach</label>
+            <input type="text" id="exTip" required placeholder="Ej: Mantén los omóplatos apoyados en el banco." />
+
+            <label>Versión más fácil (Escala opcional)</label>
+            <input type="text" id="exEasyName" placeholder="Ej: Press ligero o flexiones inclinadas" />
+
+            <button type="submit" class="btn" id="btnSaveExercise">Guardar Ejercicio en Supabase</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>📚 Catálogo Disponible <span class="badge" id="exercisesCount">0</span></h2>
+          <input type="text" id="searchExercise" placeholder="🔍 Buscar ejercicio o músculo..." style="margin-bottom:12px;" />
+          <div class="list" id="exercisesList">
+            <div class="item-sub">Cargando biblioteca...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // CONEXIÓN A TU PROYECTO SUPABASE
+    const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let allExercises = [];
+    let allClients = [];
+    let selectedClient = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Cambio de pestañas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 1. CARGAR EJERCICIOS
+    async function loadExercises() {
+      const { data, error } = await db
+        .from("cf_exercises")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        showToast("Error cargando ejercicios: " + error.message);
+        return;
+      }
+      allExercises = data || [];
+      document.getElementById("exercisesCount").textContent = allExercises.length;
+      renderExercisesList(allExercises);
+      populateExerciseDropdown();
+    }
+
+    function renderExercisesList(list) {
+      const box = document.getElementById("exercisesList");
+      if (!list.length) {
+        box.innerHTML = `<div class="item-sub">No hay ejercicios todavía.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(ex => `
+        <div class="item">
+          <div class="item-left">
+            <img class="thumb" src="${ex.image_url}" alt="${ex.name}" onerror="this.src='img/calentamiento.jpg'" />
+            <div>
+              <div class="item-title">${ex.name}</div>
+              <div class="item-sub">${ex.mode.toUpperCase()} • ${ex.muscle_group || ""} • ${ex.default_reps}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteExercise('${ex.id}')">🗑️</button>
+        </div>
+      `).join("");
+    }
+
+    function populateExerciseDropdown() {
+      const sel = document.getElementById("rtExerciseSelect");
+      sel.innerHTML = allExercises.map(ex =>
+        `<option value="${ex.id}">[${ex.mode.toUpperCase()}] ${ex.name} (${ex.muscle_group || ""})</option>`
+      ).join("");
+    }
+
+    document.getElementById("searchExercise").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = allExercises.filter(ex =>
+        ex.name.toLowerCase().includes(q) ||
+        (ex.muscle_group || "").toLowerCase().includes(q) ||
+        ex.mode.toLowerCase().includes(q)
+      );
+      renderExercisesList(filtered);
+    });
+
+    // Subir nuevo ejercicio + Foto a Supabase Storage
+    document.getElementById("formExercise").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSaveExercise");
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        let finalImageUrl = document.getElementById("exPhotoUrl").value.trim() || "img/calentamiento.jpg";
+        const fileInput = document.getElementById("exPhotoFile");
+
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          const ext = file.name.split(".").pop();
+          const fileName = `ex_${Date.now()}.${ext}`;
+          const { error: upErr } = await db.storage
+            .from("coachfit-images")
+            .upload(fileName, file, { upsert: true });
+
+          if (upErr) throw upErr;
+
+          const { data: pubData } = db.storage
+            .from("coachfit-images")
+            .getPublicUrl(fileName);
+          finalImageUrl = pubData.publicUrl;
+        }
+
+        const payload = {
+          gym_slug: document.getElementById("adminGymSlug").value,
+          name: document.getElementById("exName").value.trim(),
+          mode: document.getElementById("exMode").value,
+          muscle_group: document.getElementById("exMuscle").value.trim(),
+          image_url: finalImageUrl,
+          default_reps: document.getElementById("exReps").value.trim() || "12 reps",
+          default_rest: Number(document.getElementById("exRest").value) || 45,
+          use_weight: document.getElementById("exWeight").value === "true",
+          pos: document.getElementById("exPos").value.trim(),
+          mov: document.getElementById("exMov").value.trim(),
+          tip: document.getElementById("exTip").value.trim(),
+          easy_name: document.getElementById("exEasyName").value.trim() || null
+        };
+
+        const { error } = await db.from("cf_exercises").insert([payload]);
+        if (error) throw error;
+
+        document.getElementById("formExercise").reset();
+        showToast("✅ Ejercicio guardado en la biblioteca");
+        await loadExercises();
+      } catch (err) {
+        alert("Error guardando ejercicio: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar Ejercicio en Supabase";
+      }
+    });
+
+    window.deleteExercise = async function(id) {
+      if (!confirm("¿Eliminar este ejercicio de la biblioteca?")) return;
+      const { error } = await db.from("cf_exercises").delete().eq("id", id);
+      if (error) return alert(error.message);
+      showToast("Ejercicio eliminado");
+      loadExercises();
+    };
+
+    // 2. CARGAR Y CREAR CLIENTES
+    async function loadClients() {
+      const { data, error } = await db
+        .from("cf_clients")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        showToast("Error cargando clientes: " + error.message);
+        return;
+      }
+      allClients = data || [];
+      document.getElementById("clientsCount").textContent = allClients.length;
+      renderClientsList();
+    }
+
+    function renderClientsList() {
+      const box = document.getElementById("clientsList");
+      if (!allClients.length) {
+        box.innerHTML = `<div class="item-sub">Aún no has registrado clientes. Crea el primero arriba.</div>`;
+        return;
+      }
+      box.innerHTML = allClients.map(c => `
+        <div class="item ${selectedClient && selectedClient.id === c.id ? "selected" : ""}">
+          <div>
+            <div class="item-title">${c.name} <span class="badge">${c.access_code}</span></div>
+            <div class="item-sub">Meta: ${c.goal || "-"} • Cuidados: ${c.pains || "Todo bien"}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-sm" onclick="selectClient('${c.id}')">Rutina</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteClient('${c.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("formClient").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cliName").value.trim();
+      const cleanPrefix = name.split(" ")[0].toUpperCase().replace(/[^A-Z]/g, "").slice(0, 6) || "GYM";
+      const randomCode = `${cleanPrefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const payload = {
+        gym_slug: document.getElementById("adminGymSlug").value,
+        access_code: randomCode,
+        name,
+        phone: document.getElementById("cliPhone").value.trim(),
+        goal: document.getElementById("cliGoal").value.trim(),
+        pains: document.getElementById("cliPains").value.trim() || "Todo bien"
+      };
+
+      const { data, error } = await db.from("cf_clients").insert([payload]).select().single();
+      if (error) return alert("Error creando cliente: " + error.message);
+
+      document.getElementById("formClient").reset();
+      showToast(`✅ Cliente creado (${randomCode})`);
+      await loadClients();
+      if (data) selectClient(data.id);
+    });
+
+    window.deleteClient = async function(id) {
+      if (!confirm("¿Eliminar este cliente y su rutina asignada?")) return;
+      const { error } = await db.from("cf_clients").delete().eq("id", id);
+      if (error) return alert(error.message);
+      if (selectedClient && selectedClient.id === id) {
+        selectedClient = null;
+        document.getElementById("builderContent").style.display = "none";
+        document.getElementById("builderEmpty").style.display = "block";
+        document.getElementById("builderTitle").textContent = "🎯 Selecciona un cliente para armar su rutina";
+      }
+      showToast("Cliente eliminado");
+      loadClients();
+    };
+
+    // 3. ARMADOR DE RUTINAS POR CLIENTE
+    function buildClientUrl(client) {
+      const gym = document.getElementById("adminGymSlug").value || client.gym_slug || "default";
+      const base = window.location.href.replace("admin.html", "index.html").split("?")[0];
+      const gymParam = gym !== "default" ? `gym=${gym}&` : "";
+      return `${base}?${gymParam}cliente=${client.access_code}`;
+    }
+
+    window.selectClient = async function(clientId) {
+      selectedClient = allClients.find(c => c.id === clientId);
+      if (!selectedClient) return;
+
+      renderClientsList();
+      document.getElementById("builderEmpty").style.display = "none";
+      document.getElementById("builderContent").style.display = "block";
+      document.getElementById("builderTitle").textContent = `🎯 Rutina de ${selectedClient.name}`;
+
+      const personalUrl = buildClientUrl(selectedClient);
+      document.getElementById("clientPersonalUrl").textContent = personalUrl;
+
+      const phoneClean = (selectedClient.phone || "").replace(/\D/g, "");
+      const waText = encodeURIComponent(`¡Hola ${selectedClient.name}! 💪 Aquí tienes tu app con tu rutina personalizada lista para entrenar hoy:\n${personalUrl}\n\nTu código de acceso es: ${selectedClient.access_code}`);
+      document.getElementById("btnSendWa").href = phoneClean
+        ? `https://wa.me/${phoneClean}?text=${waText}`
+        : `https://wa.me/?text=${waText}`;
+
+      await loadClientRoutine();
+    };
+
+    document.getElementById("adminGymSlug").addEventListener("change", () => {
+      if (selectedClient) selectClient(selectedClient.id);
+    });
+
+    document.getElementById("btnCopyClientLink").addEventListener("click", () => {
+      const url = document.getElementById("clientPersonalUrl").textContent;
+      navigator.clipboard.writeText(url);
+      showToast("📋 Enlace copiado al portapapeles");
+    });
+
+    async function loadClientRoutine() {
+      if (!selectedClient) return;
+      const { data, error } = await db
+        .from("cf_client_routines")
+        .select("*, cf_exercises(name, image_url, muscle_group)")
+        .eq("client_id", selectedClient.id)
+        .order("day_name", { ascending: true })
+        .order("sort_order", { ascending: true });
+
+      if (error) return showToast("Error cargando rutina: " + error.message);
+
+      const box = document.getElementById("clientRoutineList");
+      if (!data || !data.length) {
+        box.innerHTML = `<div class="item-sub">Este cliente aún no tiene ejercicios asignados. Agrega el primero arriba.</div>`;
+        return;
+      }
+
+      box.innerHTML = data.map(r => `
+        <div class="item">
+          <div class="item-left">
+            <img class="thumb" src="${r.cf_exercises?.image_url || "img/calentamiento.jpg"}" onerror="this.src='img/calentamiento.jpg'" />
+            <div>
+              <div class="badge" style="margin-bottom:3px;">${r.day_name}</div>
+              <div class="item-title">${r.cf_exercises?.name || "Ejercicio"}</div>
+              <div class="item-sub">${r.sets} series × ${r.reps} • Descanso ${r.rest_seconds}s ${r.coach_note ? "• " + r.coach_note : ""}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="deleteRoutineRow('${r.id}')">✕</button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("formAddRoutineEx").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedClient) return;
+
+      const payload = {
+        client_id: selectedClient.id,
+        day_name: document.getElementById("rtDay").value.trim() || "Día 1",
+        exercise_id: document.getElementById("rtExerciseSelect").value,
+        sets: Number(document.getElementById("rtSets").value) || 3,
+        reps: document.getElementById("rtReps").value.trim() || "12 reps",
+        rest_seconds: Number(document.getElementById("rtRest").value) || 60,
+        coach_note: document.getElementById("rtNote").value.trim() || null,
+        sort_order: Date.now() % 100000
+      };
+
+      const { error } = await db.from("cf_client_routines").insert([payload]);
+      if (error) return alert("Error agregando ejercicio: " + error.message);
+
+      document.getElementById("rtNote").value = "";
+      showToast("✅ Ejercicio agregado a la rutina");
+      loadClientRoutine();
+    });
+
+    window.deleteRoutineRow = async function(rowId) {
+      const { error } = await db.from("cf_client_routines").delete().eq("id", rowId);
+      if (error) return alert(error.message);
+      loadClientRoutine();
+    };
+
+    // Inicializar
+    loadExercises();
+    loadClients();
+  </script>
+</body>
+</html>
