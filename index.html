@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CoachFitPRO | Entrenamiento Guiado</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --primary: #10b981;
@@ -19,12 +20,7 @@
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -46,7 +42,6 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
     }
 
-    /* Header Marca Blanca */
     header {
       padding: 14px 16px;
       background: var(--surface);
@@ -60,597 +55,207 @@
       z-index: 20;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #06281e;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #06281e; font-weight: 800;
+      display: grid; place-items: center; font-size: 14px; flex-shrink: 0;
     }
 
-    .brand-info h1 {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .brand-info span {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: block;
-    }
+    .brand-info h1 { font-size: 15px; font-weight: 800; line-height: 1.15; }
+    .brand-info span { font-size: 11px; color: var(--text-muted); display: block; }
 
     .gym-switcher {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--surface-2);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
-      outline: none;
-      cursor: pointer;
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--surface-2); border-radius: 8px;
+      padding: 6px 8px; font-size: 11px; outline: none; cursor: pointer;
     }
 
-    main {
-      flex: 1;
-      padding: 18px 16px 28px;
-      display: flex;
-      flex-direction: column;
-    }
+    main { flex: 1; padding: 18px 16px 28px; display: flex; flex-direction: column; }
 
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      animation: fadeIn 0.2s ease;
-    }
+    .screen { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.2s ease; }
+    .screen.active { display: flex; }
 
-    .screen.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .step-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      align-self: flex-start;
+      display: inline-block; background: var(--primary-soft); color: var(--primary);
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; margin-bottom: 10px; align-self: flex-start;
     }
 
-    h2 {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
+    h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.4; }
 
-    .subtitle {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.4;
-    }
-
-    /* Inputs y Botones Táctiles */
-    .field-group {
-      margin-bottom: 16px;
-    }
-
+    .field-group { margin-bottom: 15px; }
     .field-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-      display: block;
+      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; display: block;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
 
     .text-input {
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--surface-2);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
+      width: 100%; background: var(--surface); border: 2px solid var(--surface-2);
+      color: var(--text); padding: 12px 14px; border-radius: 12px;
+      font-size: 15px; font-weight: 600; outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+
+    .code-box {
+      background: var(--surface); border: 1px dashed var(--primary);
+      border-radius: 14px; padding: 12px; margin-bottom: 18px;
     }
 
-    .text-input:focus {
-      border-color: var(--primary);
-    }
+    .code-row { display: flex; gap: 8px; margin-top: 8px; }
 
-    .chip-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
-      background: var(--surface);
-      border: 2px solid transparent;
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--surface); border: 2px solid transparent; color: var(--text);
+      padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
+    .chip-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .chip-btn.pain-selected { border-color: var(--warning); background: var(--warning-soft); color: var(--warning); }
 
-    .chip-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .chip-btn.pain-selected {
-      border-color: var(--warning);
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    /* Menú de 6 Modos */
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
+    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
     .mode-card {
-      background: var(--surface);
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 14px 12px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      background: var(--surface); border: 2px solid transparent; border-radius: 14px;
+      padding: 13px 12px; text-align: left; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; gap: 4px;
     }
+    .mode-card .mode-icon { font-size: 21px; }
+    .mode-card strong { font-size: 14px; line-height: 1.2; }
+    .mode-card span { font-size: 11px; color: var(--text-muted); }
+    .mode-card.selected { border-color: var(--primary); background: var(--primary-soft); }
 
-    .mode-card .mode-icon {
-      font-size: 22px;
-      margin-bottom: 2px;
+    .day-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .day-card {
+      background: var(--surface); border: 2px solid var(--surface-2); border-radius: 14px;
+      padding: 14px; cursor: pointer; text-align: left; color: var(--text);
+      display: flex; justify-content: space-between; align-items: center;
     }
+    .day-card:hover { border-color: var(--primary); }
 
-    .mode-card strong {
-      font-size: 14px;
-      line-height: 1.2;
-    }
-
-    .mode-card span {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .mode-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .time-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
 
     .alert-box {
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.4;
-      margin-bottom: 16px;
-      display: none;
+      background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; padding: 10px 12px; border-radius: 12px;
+      font-size: 12px; line-height: 1.4; margin-bottom: 14px; display: none;
     }
+    .alert-box.show { display: block; }
 
-    .alert-box.show {
-      display: block;
-    }
-
-    /* Botones de acción */
     .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #062118;
-      border: none;
-      padding: 15px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: auto;
-      transition: transform 0.1s ease;
+      width: 100%; background: var(--primary); color: #062118; border: none;
+      padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 800;
+      cursor: pointer; margin-top: auto;
     }
-
-    .btn-primary:active {
-      transform: scale(0.98);
+    .btn-small {
+      background: var(--primary); color: #062118; border: none;
+      padding: 0 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;
     }
-
     .btn-scale {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1); padding: 11px;
+      border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
     }
-
-    .btn-scale.active-scale {
-      background: var(--warning-soft);
-      border-color: var(--warning);
-      color: var(--warning);
-    }
-
+    .btn-scale.active-scale { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
     .btn-link {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 13px;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 12px;
-      align-self: center;
+      background: none; border: none; color: var(--text-muted); font-size: 13px;
+      text-decoration: underline; cursor: pointer; margin-top: 12px; align-self: center;
     }
 
-    /* Pantalla 3: Tarjeta de Ejercicio con Foto Real */
+    /* Tarjeta de Ejercicio */
     .progress-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted);
     }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: var(--surface);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 20%;
-      transition: width 0.25s ease;
-    }
+    .progress-bar-bg { width: 100%; height: 6px; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-bar-fill { height: 100%; background: var(--primary); width: 20%; transition: width 0.25s ease; }
 
     .exercise-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 14px;
+      background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 14px;
     }
-
-    .photo-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #0b1220;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .photo-wrap { width: 100%; aspect-ratio: 4 / 3; background: #0b1220; position: relative; overflow: hidden; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .phase-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(6px);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.85);
+      color: var(--primary); border: 1px solid var(--primary); font-size: 11px;
+      font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
     }
-
-    .exercise-body {
-      padding: 14px;
-    }
-
-    .exercise-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      line-height: 1.2;
-    }
-
-    .reto-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .reto-tag {
-      background: var(--bg);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .exercise-body { padding: 14px; }
+    .exercise-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .reto-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .reto-tag { background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--primary); }
 
     .guide-box {
-      background: rgba(15, 23, 42, 0.55);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.55); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #e2e8f0;
+    }
+    .guide-tip { color: #a7f3d0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px; }
+    .coach-note {
+      background: var(--primary-soft); color: var(--primary);
+      padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-top: 8px;
     }
 
-    .guide-box strong {
-      color: #ffffff;
-    }
-
-    .guide-tip {
-      color: #a7f3d0;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 8px;
-    }
-
-    /* Series Táctiles */
-    .sets-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .sets-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .set-row {
-      background: var(--surface);
-      padding: 10px 12px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--surface); padding: 10px 12px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       border: 1px solid transparent;
     }
-
-    .set-row.done {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .set-info {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .set-info small {
-      display: block;
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 11px;
-    }
-
-    .set-inputs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .set-row.done { border-color: var(--primary); background: var(--primary-soft); }
+    .set-info { font-size: 13px; font-weight: 700; }
+    .set-info small { display: block; color: var(--text-muted); font-weight: 500; font-size: 11px; }
+    .set-inputs { display: flex; align-items: center; gap: 6px; }
     .mini-input {
-      width: 58px;
-      background: var(--bg);
-      border: 1px solid var(--surface-2);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
+      width: 58px; background: var(--bg); border: 1px solid var(--surface-2);
+      color: var(--text); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 13px; font-weight: 700;
     }
-
     .check-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 2px solid var(--surface-2);
-      background: var(--bg);
-      color: transparent;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--surface-2);
+      background: var(--bg); color: transparent; font-size: 17px; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center;
     }
-
-    .set-row.done .check-btn {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #062118;
-    }
+    .set-row.done .check-btn { background: var(--primary); border-color: var(--primary); color: #062118; }
 
     /* Overlay Cronómetro */
     .rest-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 13, 22, 0.94);
-      backdrop-filter: blur(6px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 50;
-      text-align: center;
+      position: fixed; inset: 0; background: rgba(9, 13, 22, 0.94); backdrop-filter: blur(6px);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; z-index: 50; text-align: center;
     }
-
-    .rest-overlay.active {
-      display: flex;
-    }
-
+    .rest-overlay.active { display: flex; }
     .timer-circle {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 20px 0;
-      box-shadow: 0 0 30px var(--primary-soft);
+      width: 180px; height: 180px; border-radius: 50%; border: 6px solid var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 20px 0; box-shadow: 0 0 30px var(--primary-soft);
     }
+    .timer-digits { font-size: 46px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .timer-actions { display: flex; gap: 10px; width: 100%; max-width: 300px; }
+    .timer-actions button { flex: 1; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; border: none; cursor: pointer; }
 
-    .timer-digits {
-      font-size: 46px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-actions {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      max-width: 300px;
-    }
-
-    .timer-actions button {
-      flex: 1;
-      padding: 13px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* Pantalla 4: Cierre */
+    /* Pantalla 4 */
     .streak-banner {
       background: linear-gradient(135deg, var(--primary-soft), var(--surface));
-      border: 1px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+      border: 1px solid var(--primary); border-radius: var(--radius);
+      padding: 16px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
     }
-
-    .streak-number {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--primary);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      padding: 12px 6px;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 17px;
-      margin-bottom: 2px;
-    }
-
-    .stat-card span {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .history-item {
-      background: var(--surface);
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-
-    .history-item-top {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .history-item-sub {
-      color: var(--text-muted);
-      font-size: 12px;
-    }
+    .streak-number { font-size: 28px; font-weight: 900; color: var(--primary); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .stat-card { background: var(--surface); padding: 12px 6px; border-radius: 12px; text-align: center; }
+    .stat-card strong { display: block; font-size: 17px; margin-bottom: 2px; }
+    .stat-card span { font-size: 11px; color: var(--text-muted); }
+    .history-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .history-item { background: var(--surface); padding: 12px; border-radius: 12px; font-size: 13px; }
+    .history-item-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .history-item-sub { color: var(--text-muted); font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Barra Superior Marca Blanca -->
     <header>
       <div class="brand">
         <div class="brand-logo" id="brandLogo">CF</div>
@@ -668,11 +273,19 @@
     </header>
 
     <main>
-      <!-- PANTALLA 1: PERFIL Y CUIDADO (FASE 1) -->
+      <!-- PANTALLA 1: PERFIL O CÓDIGO DE CLIENTE -->
       <section id="screen-1" class="screen active">
-        <span class="step-badge">Paso 1 de 3 • Tu Perfil</span>
+        <div class="code-box">
+          <span style="font-size:12px; font-weight:800; color:var(--primary);">🔑 ¿TIENES CÓDIGO DE TU GIMNASIO?</span>
+          <div class="code-row">
+            <input type="text" id="inputAccessCode" class="text-input" placeholder="Ej: JUAN-4821" style="padding:9px 12px; font-size:13px; text-transform:uppercase;" />
+            <button type="button" class="btn-small" id="btnLoadClientCode">Entrar</button>
+          </div>
+        </div>
+
+        <span class="step-badge">Modo Libre • Paso 1</span>
         <h2>Entrena a tu ritmo y cuidando tu cuerpo</h2>
-        <p class="subtitle">Solo 2 datos rápidos para adaptar cada ejercicio a ti.</p>
+        <p class="subtitle">Si no tienes código asignado, elige tus datos y entrena con nuestra biblioteca completa.</p>
 
         <div class="field-group">
           <span class="field-label">1. ¿Cómo te llamas y qué edad tienes? (13+)</span>
@@ -696,11 +309,25 @@
         <button type="button" class="btn-primary" id="btnToMenu">Continuar al Menú →</button>
       </section>
 
-      <!-- PANTALLA 2: MENÚ DE 6 MODOS + TIEMPO (FASE 2) -->
+      <!-- PANTALLA 1B: RUTINA PERSONALIZADA DEL GIMNASIO (PARA CLIENTES QUE PAGAN) -->
+      <section id="screen-client" class="screen">
+        <span class="step-badge">Plan Personalizado Activo</span>
+        <h2 id="clientWelcome">¡Hola!</h2>
+        <p class="subtitle" id="clientMeta">Elige el día de entrenamiento asignado por tu entrenador.</p>
+
+        <div class="alert-box" id="clientPainAlert"></div>
+
+        <span class="field-label">Tus días de entrenamiento</span>
+        <div class="day-list" id="clientDaysList"></div>
+
+        <button type="button" class="btn-link" id="btnSwitchFreeMode">También quiero explorar los 6 modos libres</button>
+      </section>
+
+      <!-- PANTALLA 2: MENÚ DE 6 MODOS + TIEMPO -->
       <section id="screen-2" class="screen">
-        <span class="step-badge">Paso 2 de 3 • Modo de Hoy</span>
+        <span class="step-badge">Modo Libre • Paso 2</span>
         <h2 id="menuGreeting">¡Listo! ¿Qué modo activamos hoy?</h2>
-        <p class="subtitle">Toca un estilo y los minutos que tienes disponibles.</p>
+        <p class="subtitle" id="dbStatusText">Cargando biblioteca completa de ejercicios...</p>
 
         <div class="alert-box" id="injuryNotice"></div>
 
@@ -747,10 +374,10 @@
         </div>
 
         <button type="button" class="btn-primary" id="btnStartSession">Iniciar Entrenamiento →</button>
-        <button type="button" class="btn-link" id="btnBackProfile">Editar nombre o molestias</button>
+        <button type="button" class="btn-link" id="btnBackProfile">Volver al inicio / código</button>
       </section>
 
-      <!-- PANTALLA 3: ENTRENAMIENTO GUIADO 1 A 1 (FASE 3) -->
+      <!-- PANTALLA 3: ENTRENAMIENTO GUIADO 1 A 1 -->
       <section id="screen-3" class="screen">
         <div class="progress-header">
           <span id="stepCounter">Movimiento 1 de 6</span>
@@ -762,20 +389,21 @@
 
         <div class="exercise-card">
           <div class="photo-wrap">
-            <img id="exercisePhoto" src="img/calentamiento.jpg" alt="Ejercicio guiado" />
-            <span class="phase-pill" id="phaseBadge">CALENTAMIENTO 1/2</span>
+            <img id="exercisePhoto" src="img/calentamiento.jpg" alt="Ejercicio guiado" onerror="this.src='img/calentamiento.jpg'" />
+            <span class="phase-pill" id="phaseBadge">FASE 1</span>
           </div>
           <div class="exercise-body">
-            <div class="exercise-title" id="exerciseTitle">Círculos de Hombros y Brazos</div>
+            <div class="exercise-title" id="exerciseTitle">Ejercicio</div>
             <div class="reto-bar">
-              <span class="reto-tag" id="retoText">🎯 Reto: 2 × 40 seg</span>
-              <span class="reto-tag" id="restText">⏳ Descanso: 30s</span>
+              <span class="reto-tag" id="retoText">🎯 Reto</span>
+              <span class="reto-tag" id="restText">⏳ Descanso</span>
             </div>
             <div class="guide-box">
               <div><strong>1. Ponte así:</strong> <span id="guidePos"></span></div>
               <div><strong>2. El movimiento:</strong> <span id="guideMov"></span></div>
               <div class="guide-tip"><strong>💡 Tip del Coach:</strong> <span id="guideTip"></span></div>
             </div>
+            <div class="coach-note" id="coachNoteBox" style="display:none;"></div>
           </div>
         </div>
 
@@ -802,28 +430,19 @@
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card">
-            <strong id="statTime">15 min</strong>
-            <span>Tiempo</span>
-          </div>
-          <div class="stat-card">
-            <strong id="statSets">12/12</strong>
-            <span>Series</span>
-          </div>
-          <div class="stat-card">
-            <strong id="statMode">Militar</strong>
-            <span>Disciplina</span>
-          </div>
+          <div class="stat-card"><strong id="statTime">15 min</strong><span>Tiempo</span></div>
+          <div class="stat-card"><strong id="statSets">12/12</strong><span>Series</span></div>
+          <div class="stat-card"><strong id="statMode">Plan</strong><span>Sesión</span></div>
         </div>
 
         <span class="field-label">Historial reciente</span>
         <div class="history-list" id="historyList"></div>
 
-        <button type="button" class="btn-primary" id="btnGoMenuAgain">Elegir otra sesión</button>
+        <button type="button" class="btn-primary" id="btnGoMenuAgain">Volver al Menú</button>
       </section>
     </main>
 
-    <!-- OVERLAY CRONÓMETRO DE DESCANSO -->
+    <!-- OVERLAY CRONÓMETRO -->
     <div class="rest-overlay" id="restOverlay">
       <span class="step-badge">Descanso Activo</span>
       <h2 style="font-size: 23px;">Respira y recupérate</h2>
@@ -840,7 +459,12 @@
   </div>
 
   <script>
-    // 1. MARCA BLANCA DINÁMICA (?gym=nombre)
+    // CONEXIÓN A TU SUPABASE
+    const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 1. MARCA BLANCA (?gym=nombre)
     const GYM_THEMES = {
       default: { name: "CoachFitPRO", tagline: "Tu gimnasio en el bolsillo", logo: "CF", primary: "#10b981", dark: "#059669", soft: "rgba(16, 185, 129, 0.14)" },
       titan:   { name: "Titan Gym Bogotá", tagline: "Fuerza y Alto Rendimiento", logo: "TG", primary: "#f59e0b", dark: "#d97706", soft: "rgba(245, 158, 11, 0.16)" },
@@ -860,8 +484,8 @@
       document.getElementById("gymSwitcher").value = GYM_THEMES[key] ? key : "default";
     }
 
-    const params = new URLSearchParams(window.location.search);
-    applyGymTheme((params.get("gym") || "default").toLowerCase());
+    const urlParams = new URLSearchParams(window.location.search);
+    applyGymTheme((urlParams.get("gym") || "default").toLowerCase());
 
     document.getElementById("gymSwitcher").addEventListener("change", (e) => {
       const val = e.target.value;
@@ -872,494 +496,17 @@
       window.history.replaceState({}, "", url);
     });
 
-    // 2. BANCO DE EJERCICIOS CON FOTOS REALES (.jpg) + ESCALA + PROTECCIÓN DE LESIONES
-    const WARMUP_EXERCISES = [
-      {
-        name: "Movilidad de Hombros y Brazos",
-        img: "img/calentamiento.jpg",
-        sets: 1, reps: "45 seg", rest: 20, useWeight: false,
-        pos: "De pie, pies al ancho de tus hombros, espalda erguida y brazos extendidos a los lados.",
-        mov: "Haz círculos suaves hacia adelante 20 seg y luego hacia atrás sin encoger el cuello.",
-        tip: "Respira profundo por la nariz; el movimiento debe sentirse fluido, nunca forzado.",
-        easy: {
-          name: "Movilidad Suave en Silla",
-          img: "img/silla.jpg",
-          pos: "Sentado con la espalda recta y pies firmes en el piso.",
-          mov: "Eleva suavemente los brazos hasta donde te sientas cómodo y baja despacio.",
-          tip: "Ideal si hoy sientes rigidez en hombros o espalda baja."
-        }
-      },
-      {
-        name: "Activación de Piernas y Cadera",
-        img: "img/sentadilla.jpg",
-        sets: 1, reps: "10 reps suaves", rest: 25, useWeight: false,
-        pos: "De pie, pies ligeramente más abiertos que tus caderas y mirada al frente.",
-        mov: "Baja solo a media altura llevando la cadera atrás y sube apretando suavemente los glúteos.",
-        tip: "No bajes profundo todavía; solo estamos lubricando rodillas y caderas.",
-        avoidFor: ["Rodillas"],
-        injurySwap: {
-          name: "Marcha Suave y Elevación en Silla",
-          img: "img/silla.jpg",
-          pos: "Sentado al borde de una silla firme con pies apoyados.",
-          mov: "Levanta alternadamente una rodilla y luego la otra controlando el abdomen.",
-          tip: "Activa el flujo sanguíneo sin cargar peso sobre tus rodillas."
-        },
-        easy: {
-          name: "Media Sentadilla con Silla de Apoyo",
-          img: "img/silla.jpg",
-          pos: "De pie frente a una silla, pies firmes.",
-          mov: "Baja hasta tocar el asiento suavemente con los glúteos y vuelve a subir.",
-          tip: "Controla la bajada para cuidar articulaciones."
-        }
-      }
-    ];
-
-    const COOLDOWN_EXERCISE = {
-      name: "Estiramiento Descompresor de Espalda",
-      img: "img/yoga.jpg",
-      sets: 1, reps: "45 seg", rest: 15, useWeight: false,
-      pos: "En colchoneta con manos y pies apoyados, lleva la cadera arriba formando una 'V' invertida.",
-      mov: "Empuja suavemente el pecho hacia los muslos y flexiona un poco las rodillas si tiran los gemelos.",
-      tip: "Inhala lento en 4 segundos y exhala en 6 para bajar tus pulsaciones.",
-      avoidFor: ["Muñecas", "Hombros"],
-      injurySwap: {
-        name: "Respiración y Estiramiento Sentado",
-        img: "img/silla.jpg",
-        pos: "Sentado cómodo con espalda larga y hombros relajados.",
-        mov: "Eleva brazos al inhalar y déjalos caer suavemente al exhalar profundo.",
-        tip: "Cierra los ojos 10 segundos y suelta toda la tensión del cuello."
-      },
-      easy: {
-        name: "Estiramiento Suave Sentado",
-        img: "img/silla.jpg",
-        pos: "Sentado con espalda recta y pies firmes.",
-        mov: "Estira los brazos arriba suavemente mientras respiras profundo.",
-        tip: "Sin presión en muñecas ni hombros."
-      }
-    };
-
-    const MODES_DB = {
-      militar: {
-        label: "Calistenia Militar",
-        exercises: [
-          {
-            name: "Flexiones Militares Estrictas",
-            img: "img/flexiones.jpg",
-            reps: "12 reps", rest: 45, useWeight: false,
-            pos: "Manos al ancho de los hombros, cuerpo en línea recta desde la cabeza hasta los talones.",
-            mov: "Baja el pecho casi al suelo con codos a 45° y empuja con firmeza hasta extender.",
-            tip: "Aprieta glúteos y abdomen todo el tiempo; no dejes que la cadera se hunda.",
-            avoidFor: ["Muñecas", "Hombros"],
-            injurySwap: {
-              name: "Plancha de Antebrazos Segura",
-              img: "img/plancha.jpg",
-              pos: "Apoya los antebrazos en el suelo con codos debajo de los hombros.",
-              mov: "Mantén el cuerpo firme en tabla sin cargar las muñecas.",
-              tip: "Fuerza pura de core protegiendo articulaciones."
-            },
-            easy: {
-              name: "Flexiones Inclinadas o con Rodillas",
-              img: "img/flexiones.jpg",
-              pos: "Apoya las rodillas en el tapete manteniendo la espalda totalmente recta.",
-              mov: "Baja controlado hasta medio recorrido y empuja fuerte hacia arriba.",
-              tip: "Mismo trabajo de pecho y tríceps con la mitad de carga."
-            }
-          },
-          {
-            name: "Sentadillas de Disciplina",
-            img: "img/sentadilla.jpg",
-            reps: "18 reps", rest: 45, useWeight: false,
-            pos: "Pies al ancho de los hombros, brazos extendidos al frente y pecho orgulloso.",
-            mov: "Baja controlando en 2 segundos hasta muslos paralelos y sube explosivo.",
-            tip: "Empuja el suelo con toda la planta del pie, nunca levantes los talones.",
-            avoidFor: ["Rodillas"],
-            injurySwap: {
-              name: "Extensión de Piernas en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado firme en silla con espalda apoyada.",
-              mov: "Extiende una pierna al frente, contrae el cuádriceps 2 seg y baja lento.",
-              tip: "Fortalece la pierna sin impacto articular."
-            },
-            easy: {
-              name: "Media Sentadilla Controlada",
-              img: "img/sentadilla.jpg",
-              pos: "Pies firmes al ancho de hombros.",
-              mov: "Baja solo hasta un ángulo cómodo (45°) y sube despacio.",
-              tip: "Prioriza control y respiración constante."
-            }
-          },
-          {
-            name: "Plancha de Acero (Core)",
-            img: "img/plancha.jpg",
-            reps: "45 seg", rest: 40, useWeight: false,
-            pos: "Antebrazos apoyados en colchoneta, mirada entre las manos y piernas extendidas.",
-            mov: "Sostén la postura firme activando el abdomen como si protegieras tu cintura.",
-            tip: "No contengas la respiración: exhala corto y constante.",
-            avoidFor: ["Espalda"],
-            injurySwap: {
-              name: "Activación de Core en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado erguido sin recargar la espalda atrás.",
-              mov: "Aprieta el abdomen mientras elevas los brazos lentamente por 30 segundos.",
-              tip: "Protege la zona lumbar mientras activas la faja abdominal."
-            },
-            easy: {
-              name: "Plancha con Rodillas Apoyadas",
-              img: "img/plancha.jpg",
-              pos: "Antebrazos en el suelo y rodillas apoyadas atrás.",
-              mov: "Mantén el abdomen firme durante 25-30 segundos.",
-              tip: "Si tiembla el abdomen, es señal de que está trabajando bien."
-            }
-          }
-        ]
-      },
-      calistenia: {
-        label: "Calistenia Tradicional",
-        exercises: [
-          {
-            name: "Sentadilla Libre Fluida",
-            img: "img/sentadilla.jpg",
-            reps: "15 reps", rest: 45, useWeight: false,
-            pos: "Pies al ancho de hombros, puntas ligeramente hacia afuera.",
-            mov: "Lleva la cadera hacia atrás y abajo, sube apretando glúteos.",
-            tip: "Mantén las rodillas alineadas con la dirección de tus pies.",
-            avoidFor: ["Rodillas"],
-            injurySwap: {
-              name: "Movilidad de Pierna en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado con postura recta.",
-              mov: "Eleva rodillas alternas con pausa de 1 segundo arriba.",
-              tip: "Cero impacto en rodillas."
-            },
-            easy: {
-              name: "Sentadilla Corta a Tu Ritmo",
-              img: "img/sentadilla.jpg",
-              pos: "De pie con pies firmes.",
-              mov: "Haz 10 repeticiones bajando solo hasta donde te sientas seguro.",
-              tip: "La constancia vale más que la profundidad hoy."
-            }
-          },
-          {
-            name: "Flexiones Clásicas Controladas",
-            img: "img/flexiones.jpg",
-            reps: "10 reps", rest: 50, useWeight: false,
-            pos: "Manos firmes bajo el pecho, cuerpo alineado.",
-            mov: "Desciende en 2 segundos y empuja en 1 segundo exhalando al subir.",
-            tip: "Evita abrir los codos en T; mantenlos cerca del cuerpo.",
-            avoidFor: ["Muñecas", "Hombros"],
-            injurySwap: {
-              name: "Plancha en Antebrazos",
-              img: "img/plancha.jpg",
-              pos: "Antebrazos apoyados, espalda neutra.",
-              mov: "Sostén 35 segundos con abdomen activo.",
-              tip: "Evita presión en muñecas y hombros."
-            },
-            easy: {
-              name: "Flexiones Apoyando Rodillas",
-              img: "img/flexiones.jpg",
-              pos: "Rodillas sobre el tapete y torso recto.",
-              mov: "Haz 8 repeticiones lentas y controladas.",
-              tip: "Enfócate en sentir el empuje del pecho."
-            }
-          },
-          {
-            name: "Plancha Isométrica",
-            img: "img/plancha.jpg",
-            reps: "40 seg", rest: 40, useWeight: false,
-            pos: "Codos justo debajo de los hombros, piernas firmes.",
-            mov: "Mantén una línea recta sin subir ni bajar la cadera.",
-            tip: "Aprieta los glúteos para descargar la espalda baja.",
-            avoidFor: ["Espalda"],
-            injurySwap: {
-              name: "Elevación de Brazos en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado firme, espalda recta.",
-              mov: "Sube ambos brazos apretando el abdomen suavemente.",
-              tip: "Activa el tronco cuidando tu espalda."
-            },
-            easy: {
-              name: "Plancha Corta (20 seg)",
-              img: "img/plancha.jpg",
-              pos: "Antebrazos y rodillas apoyadas.",
-              mov: "Sostén 20 segundos respirando con calma.",
-              tip: "Calidad primero, tiempo después."
-            }
-          }
-        ]
-      },
-      gimnasio: {
-        label: "Gimnasio / Pesas",
-        exercises: [
-          {
-            name: "Press de Hombros con Mancuernas",
-            img: "img/pesas.jpg",
-            reps: "12 reps", rest: 60, useWeight: true, defaultKg: 8,
-            pos: "De pie firme, mancuernas a la altura de las orejas con palmas al frente.",
-            mov: "Empuja ambas mancuernas arriba sin chocarlas y baja controlando.",
-            tip: "Aprieta el abdomen para no arquear la zona lumbar.",
-            avoidFor: ["Hombros", "Espalda"],
-            injurySwap: {
-              name: "Press Ligero Sentado en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado con espalda apoyada en el respaldo.",
-              mov: "Eleva brazos o mancuernas muy livianas solo hasta la altura cómoda.",
-              tip: "Menor tensión en espalda baja y hombros."
-            },
-            easy: {
-              name: "Press Alterno con Peso Ligero",
-              img: "img/pesas.jpg",
-              pos: "De pie con mancuernas livianas.",
-              mov: "Sube primero un brazo, baja y luego el otro (10 reps totales).",
-              tip: "Más control y menos fatiga."
-            }
-          },
-          {
-            name: "Sentadilla con Carga o Libre",
-            img: "img/sentadilla.jpg",
-            reps: "12 reps", rest: 60, useWeight: true, defaultKg: 10,
-            pos: "Pies al ancho de hombros, sostén mancuernas a los lados o al pecho.",
-            mov: "Baja lento manteniendo la espalda recta y sube empujando con talones.",
-            tip: "Inhala antes de bajar y exhala cuando estés subiendo.",
-            avoidFor: ["Rodillas"],
-            injurySwap: {
-              name: "Plancha de Fuerza en Colchoneta",
-              img: "img/plancha.jpg",
-              pos: "Antebrazos en colchoneta, cuerpo alineado.",
-              mov: "Mantén tensión en abdomen y glúteos por 40 seg.",
-              tip: "Trabajo muscular total sin sobrecargar rodillas."
-            },
-            easy: {
-              name: "Sentadilla Sin Peso",
-              img: "img/sentadilla.jpg",
-              pos: "Sin mancuernas, brazos al frente.",
-              mov: "Realiza 10 repeticiones controladas.",
-              tip: "Domina la técnica antes de subir el peso."
-            }
-          },
-          {
-            name: "Plancha Abdominal de Estabilidad",
-            img: "img/plancha.jpg",
-            reps: "45 seg", rest: 45, useWeight: false,
-            pos: "Antebrazos firmes en el tapete, cuerpo recto.",
-            mov: "Sostén la postura activando todo el centro del cuerpo.",
-            tip: "Mantén el cuello largo mirando al piso.",
-            avoidFor: ["Espalda"],
-            injurySwap: {
-              name: "Control Postural en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado con espalda erguida.",
-              mov: "Eleva brazos controlando la respiración 12 veces.",
-              tip: "Fortalece postura sin dolor lumbar."
-            },
-            easy: {
-              name: "Plancha en Rodillas (25 seg)",
-              img: "img/plancha.jpg",
-              pos: "Rodillas apoyadas en colchoneta.",
-              mov: "Mantén el abdomen firme sin bajar la cadera.",
-              tip: "Excelente transición para ganar fuerza."
-            }
-          }
-        ]
-      },
-      boxeo: {
-        label: "Boxeo / Cardio",
-        exercises: [
-          {
-            name: "Combo 1-2 (Jab + Directo) en Sombra",
-            img: "img/boxeo.jpg",
-            reps: "45 seg", rest: 30, useWeight: false,
-            pos: "Pie débil adelante, manos protegiendo el mentón y rodillas ligeramente flexionadas.",
-            mov: "Lanza golpe recto izquierdo y luego derecho girando suavemente la cadera.",
-            tip: "Siempre regresa la mano a cubrir tu cara después de cada golpe.",
-            avoidFor: ["Hombros"],
-            injurySwap: {
-              name: "Desplazamientos y Guardia Suave",
-              img: "img/boxeo.jpg",
-              pos: "En guardia cómoda, hombros relajados.",
-              mov: "Haz pasos cortos adelante y atrás con golpes suaves sin extender al máximo.",
-              tip: "Cardio efectivo protegiendo la articulación del hombro."
-            },
-            easy: {
-              name: "Jab-Directo a Ritmo Pausado",
-              img: "img/boxeo.jpg",
-              pos: "Postura cómoda con pies firmes.",
-              mov: "Lanza golpes suaves marcando la técnica durante 30 segundos.",
-              tip: "Exhala con un 'shhh' corto en cada golpe."
-            }
-          },
-          {
-            name: "Esquiva + Sentadilla Rápida",
-            img: "img/sentadilla.jpg",
-            reps: "15 reps", rest: 35, useWeight: false,
-            pos: "Guardia arriba, pies un poco más anchos que tus hombros.",
-            mov: "Baja rápido como esquivando un golpe y vuelve a tu guardia arriba.",
-            tip: "Mantén la vista al frente todo el tiempo, nunca mires al suelo.",
-            avoidFor: ["Rodillas"],
-            injurySwap: {
-              name: "Boxeo de Sombra en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado al borde de la silla con tronco firme.",
-              mov: "Lanza golpes rectos alternos al frente por 40 seg.",
-              tip: "Acelera tu ritmo cardíaco sin impacto en rodillas."
-            },
-            easy: {
-              name: "Esquiva Corta Lateral",
-              img: "img/boxeo.jpg",
-              pos: "De pie con rodillas suaves.",
-              mov: "Inclina el torso suavemente de lado a lado sin bajar profundo.",
-              tip: "Activa cintura y piernas con suavidad."
-            }
-          },
-          {
-            name: "Core de Boxeador (Plancha)",
-            img: "img/plancha.jpg",
-            reps: "40 seg", rest: 35, useWeight: false,
-            pos: "Antebrazos en colchoneta, cuerpo recto y firme.",
-            mov: "Mantén el abdomen duro como si fueras a recibir un toque suave.",
-            tip: "Respiración rítmica y controlada.",
-            avoidFor: ["Espalda"],
-            injurySwap: {
-              name: "Giros de Guardia Sentado",
-              img: "img/silla.jpg",
-              pos: "Sentado firme con manos en guardia.",
-              mov: "Gira suavemente el torso a izquierda y derecha controlando el centro.",
-              tip: "Trabaja oblicuos cuidando tu espalda."
-            },
-            easy: {
-              name: "Plancha Suave (20 seg)",
-              img: "img/plancha.jpg",
-              pos: "Rodillas apoyadas en el suelo.",
-              mov: "Sostén 20 segundos respirando constante.",
-              tip: "Gran cierre para tu sesión de cardio."
-            }
-          }
-        ]
-      },
-      yoga: {
-        label: "Yoga y Movilidad",
-        exercises: [
-          {
-            name: "Perro Boca Abajo (Movilidad Total)",
-            img: "img/yoga.jpg",
-            reps: "45 seg", rest: 25, useWeight: false,
-            pos: "Manos y pies apoyados en el tapete, cadera alta formando una V invertida.",
-            mov: "Alarga la espalda empujando el suelo con las manos y alterna doblar una rodilla y otra.",
-            tip: "No importa si tus talones no tocan el piso; prioriza una espalda larga.",
-            avoidFor: ["Muñecas", "Hombros"],
-            injurySwap: {
-              name: "Apertura de Pecho y Brazos de Pie",
-              img: "img/calentamiento.jpg",
-              pos: "De pie con postura cómoda.",
-              mov: "Abre brazos lentamente al inhalar y relaja al exhalar.",
-              tip: "Alivia tensión sin cargar peso en muñecas."
-            },
-            easy: {
-              name: "Perro Boca Abajo con Rodillas Dobladas",
-              img: "img/yoga.jpg",
-              pos: "Flexiona bien las rodillas para quitar tensión de piernas.",
-              mov: "Sostén 25 segundos respirando profundo.",
-              tip: "Relaja el cuello dejando caer la cabeza."
-            }
-          },
-          {
-            name: "Apertura Torácica de Pie",
-            img: "img/calentamiento.jpg",
-            reps: "45 seg", rest: 20, useWeight: false,
-            pos: "De pie firme, pies al ancho de caderas, brazos abiertos en cruz.",
-            mov: "Lleva los brazos suavemente atrás abriendo el pecho mientras inhalas profundo.",
-            tip: "Excelente para contrarrestar horas frente al computador o celular.",
-            easy: {
-              name: "Apertura Suave en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado con espalda larga.",
-              mov: "Eleva brazos lentamente coordinando con tu respiración.",
-              tip: "Disfruta el estiramiento sin apuro."
-            }
-          },
-          {
-            name: "Postura de Estabilidad (Plancha Yoga)",
-            img: "img/plancha.jpg",
-            reps: "30 seg", rest: 25, useWeight: false,
-            pos: "Antebrazos apoyados en el tapete, cuerpo alineado.",
-            mov: "Mantén calma mental y respiración profunda mientras activas tu centro.",
-            tip: "Inhala fuerza, exhala tensión.",
-            avoidFor: ["Espalda"],
-            injurySwap: {
-              name: "Respiración Consciente en Silla",
-              img: "img/silla.jpg",
-              pos: "Sentado cómodo con pies apoyados.",
-              mov: "Inhala en 4 segundos elevando brazos, exhala en 6 bajándolos.",
-              tip: "Calma el sistema nervioso y relaja la espalda."
-            },
-            easy: {
-              name: "Estabilidad con Rodillas Apoyadas",
-              img: "img/plancha.jpg",
-              pos: "Rodillas en el tapete, antebrazos firmes.",
-              mov: "Sostén 20 segundos en calma.",
-              tip: "Sin forzar la espalda baja."
-            }
-          }
-        ]
-      },
-      adaptada: {
-        label: "Movilidad Adaptada",
-        exercises: [
-          {
-            name: "Elevación de Brazos en Silla",
-            img: "img/silla.jpg",
-            reps: "12 reps", rest: 30, useWeight: false,
-            pos: "Sentado firme en una silla estable, pies totalmente apoyados en el piso.",
-            mov: "Sube ambos brazos hacia el techo despacio mientras inhalas y baja al exhalar.",
-            tip: "Sube solo hasta una altura cómoda y sin dolor.",
-            easy: {
-              name: "Elevación Alterna Suave",
-              img: "img/silla.jpg",
-              pos: "Sentado con espalda apoyada en el respaldo.",
-              mov: "Sube un brazo a la vez hasta la altura del pecho.",
-              tip: "Movimiento seguro y totalmente bajo tu control."
-            }
-          },
-          {
-            name: "Apertura de Hombros Sentado",
-            img: "img/silla.jpg",
-            reps: "40 seg", rest: 25, useWeight: false,
-            pos: "Sentado erguido, manos relajadas sobre los muslos.",
-            mov: "Lleva los hombros hacia arriba, atrás y abajo haciendo círculos amplios y lentos.",
-            tip: "Libera la rigidez acumulada en cuello y espalda alta.",
-            easy: {
-              name: "Círculos Cortos de Hombros",
-              img: "img/silla.jpg",
-              pos: "Sentado cómodo.",
-              mov: "Haz 8 círculos muy lentos hacia atrás.",
-              tip: "Respira profundo en cada repetición."
-            }
-          },
-          {
-            name: "Activación de Piernas en Silla",
-            img: "img/silla.jpg",
-            reps: "10 por pierna", rest: 30, useWeight: false,
-            pos: "Sentado firme sujetando suavemente los bordes de la silla.",
-            mov: "Extiende una pierna al frente, sostén 2 segundos y bájala suave; cambia de lado.",
-            tip: "Activa la circulación y fortalece tus muslos sin impacto.",
-            easy: {
-              name: "Elevación de Talones Sentado",
-              img: "img/silla.jpg",
-              pos: "Pies apoyados en el piso.",
-              mov: "Despega suavemente los talones del suelo y vuelve a apoyar 12 veces.",
-              tip: "Ideal para activar pantorrillas y circulación."
-            }
-          }
-        ]
-      }
-    };
-
-    // 3. ESTADO GLOBAL Y MEMORIA LOCAL
+    // 2. ESTADO GLOBAL
     const state = {
       name: "",
       age: "",
       pains: ["Todo bien"],
       mode: "militar",
       minutes: 20,
+      catalog: [],
+      activeClient: null,
+      clientDaysMap: {},
+      sessionLabel: "",
       sessionSteps: [],
       stepIndex: 0,
       usingEasyScale: false,
@@ -1369,7 +516,140 @@
       restInterval: null
     };
 
-    // Cargar perfil guardado si existe
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    // Cargar catálogo completo desde Supabase
+    async function loadCatalog() {
+      const { data, error } = await db.from("cf_exercises").select("*").order("created_at", { ascending: true });
+      if (!error && data && data.length) {
+        state.catalog = data;
+        document.getElementById("dbStatusText").textContent = `Biblioteca conectada: ${data.length} ejercicios con foto real listos.`;
+      } else {
+        document.getElementById("dbStatusText").textContent = "Selecciona tu disciplina y tiempo disponible.";
+      }
+    }
+
+    // Cargar cliente personalizado por código (?cliente=CODIGO)
+    async function loadClientByCode(rawCode) {
+      const code = (rawCode || "").trim().toUpperCase();
+      if (!code) return alert("Escribe tu código de acceso.");
+
+      const { data: client, error } = await db
+        .from("cf_clients")
+        .select("*")
+        .eq("access_code", code)
+        .maybeSingle();
+
+      if (error || !client) {
+        return alert("No encontramos ese código. Verifica con tu entrenador.");
+      }
+
+      state.activeClient = client;
+      state.name = client.name;
+      if (client.gym_slug && GYM_THEMES[client.gym_slug]) applyGymTheme(client.gym_slug);
+
+      const { data: rows } = await db
+        .from("cf_client_routines")
+        .select("*, cf_exercises(*)")
+        .eq("client_id", client.id)
+        .order("day_name", { ascending: true })
+        .order("sort_order", { ascending: true });
+
+      const daysMap = {};
+      (rows || []).forEach(r => {
+        if (!r.cf_exercises) return;
+        if (!daysMap[r.day_name]) daysMap[r.day_name] = [];
+        daysMap[r.day_name].push(r);
+      });
+      state.clientDaysMap = daysMap;
+
+      document.getElementById("clientWelcome").textContent = `¡Hola, ${client.name}!`;
+      document.getElementById("clientMeta").textContent = `Objetivo: ${client.goal || "Entrenamiento personalizado"}`;
+
+      const alertBox = document.getElementById("clientPainAlert");
+      if (client.pains && client.pains.toLowerCase() !== "todo bien") {
+        alertBox.textContent = `🛡️ Cuidado activo registrado por tu coach: ${client.pains}`;
+        alertBox.classList.add("show");
+      } else {
+        alertBox.classList.remove("show");
+      }
+
+      const listBox = document.getElementById("clientDaysList");
+      const dayNames = Object.keys(daysMap);
+
+      if (!dayNames.length) {
+        listBox.innerHTML = `<div class="subtitle">Tu entrenador aún no ha cargado ejercicios en tu plan. Mientras tanto puedes usar los modos libres abajo.</div>`;
+      } else {
+        listBox.innerHTML = dayNames.map(day => `
+          <button type="button" class="day-card" onclick="startClientDay('${day.replace(/'/g, "\\'")}')">
+            <div>
+              <strong style="display:block; font-size:15px;">${day}</strong>
+              <span style="font-size:12px; color:var(--text-muted);">${daysMap[day].length} ejercicios asignados</span>
+            </div>
+            <span style="color:var(--primary); font-weight:800;">Iniciar →</span>
+          </button>
+        `).join("");
+      }
+
+      showScreen("screen-client");
+    }
+
+    window.startClientDay = function(dayName) {
+      const items = state.clientDaysMap[dayName] || [];
+      if (!items.length) return;
+
+      const warmups = state.catalog.filter(e => e.mode === "calentamiento").slice(0, 1);
+      const steps = [];
+
+      warmups.forEach(w => {
+        steps.push({
+          phaseLabel: "CALENTAMIENTO",
+          name: w.name,
+          img: w.image_url,
+          reps: w.default_reps,
+          rest: w.default_rest,
+          useWeight: false,
+          pos: w.pos, mov: w.mov, tip: w.tip,
+          easy: w.easy_name ? { name: w.easy_name, img: w.image_url, pos: w.easy_pos || w.pos, mov: w.easy_mov || w.mov, tip: w.tip } : null,
+          setsLog: [{ kg: 0, done: false }]
+        });
+      });
+
+      items.forEach((row, i) => {
+        const ex = row.cf_exercises;
+        steps.push({
+          phaseLabel: `${dayName} • ${i + 1}/${items.length}`,
+          name: ex.name,
+          img: ex.image_url,
+          reps: row.reps || ex.default_reps,
+          rest: row.rest_seconds || ex.default_rest,
+          useWeight: !!ex.use_weight,
+          pos: ex.pos, mov: ex.mov, tip: ex.tip,
+          coachNote: row.coach_note || "",
+          easy: ex.easy_name ? { name: ex.easy_name, img: ex.image_url, pos: ex.easy_pos || ex.pos, mov: ex.easy_mov || ex.mov, tip: ex.tip } : null,
+          setsLog: Array.from({ length: row.sets || 3 }, () => ({ kg: 0, done: false }))
+        });
+      });
+
+      state.sessionLabel = dayName;
+      launchWorkoutSteps(steps);
+    };
+
+    // Botón código manual
+    document.getElementById("btnLoadClientCode").addEventListener("click", () => {
+      loadClientByCode(document.getElementById("inputAccessCode").value);
+    });
+
+    document.getElementById("btnSwitchFreeMode").addEventListener("click", () => {
+      document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! ¿Qué modo activamos hoy?`;
+      showScreen("screen-2");
+    });
+
+    // Perfil guardado
     const savedProfile = JSON.parse(localStorage.getItem("coachfitpro_profile") || "null");
     if (savedProfile) {
       state.name = savedProfile.name || "";
@@ -1378,13 +658,7 @@
       document.getElementById("inputAge").value = state.age;
     }
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      window.scrollTo(0, 0);
-    }
-
-    // Selección de dolores/molestias (Pantalla 1)
+    // Dolores (Pantalla 1)
     const painButtons = document.querySelectorAll("#painGrid .chip-btn");
     painButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1393,49 +667,38 @@
           state.pains = ["Todo bien"];
         } else {
           state.pains = state.pains.filter(p => p !== "Todo bien");
-          if (state.pains.includes(pain)) {
-            state.pains = state.pains.filter(p => p !== pain);
-          } else {
-            state.pains.push(pain);
-          }
-          if (state.pains.length === 0) state.pains = ["Todo bien"];
+          state.pains = state.pains.includes(pain) ? state.pains.filter(p => p !== pain) : [...state.pains, pain];
+          if (!state.pains.length) state.pains = ["Todo bien"];
         }
-        renderPainChips();
+        painButtons.forEach(b => {
+          const p = b.dataset.pain;
+          b.classList.remove("selected", "pain-selected");
+          if (state.pains.includes(p)) b.classList.add(p === "Todo bien" ? "selected" : "pain-selected");
+        });
       });
     });
 
-    function renderPainChips() {
-      painButtons.forEach(btn => {
-        const p = btn.dataset.pain;
-        btn.classList.remove("selected", "pain-selected");
-        if (state.pains.includes(p)) {
-          btn.classList.add(p === "Todo bien" ? "selected" : "pain-selected");
-        }
-      });
-    }
-
-    // Ir a Pantalla 2 (Menú)
     document.getElementById("btnToMenu").addEventListener("click", () => {
       state.name = document.getElementById("inputName").value.trim() || "Atleta";
       state.age = document.getElementById("inputAge").value.trim();
       localStorage.setItem("coachfitpro_profile", JSON.stringify({ name: state.name, age: state.age }));
-
       document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! ¿Qué modo activamos hoy?`;
 
       const notice = document.getElementById("injuryNotice");
       if (!state.pains.includes("Todo bien")) {
-        notice.textContent = `🛡️ Protección activa: adaptaremos automáticamente los ejercicios para cuidar ${state.pains.join(", ")}.`;
+        notice.textContent = `🛡️ Protección activa: evitaremos ejercicios que carguen ${state.pains.join(", ")}.`;
         notice.classList.add("show");
       } else {
         notice.classList.remove("show");
       }
-
       showScreen("screen-2");
     });
 
-    document.getElementById("btnBackProfile").addEventListener("click", () => showScreen("screen-1"));
+    document.getElementById("btnBackProfile").addEventListener("click", () => {
+      if (state.activeClient) showScreen("screen-client");
+      else showScreen("screen-1");
+    });
 
-    // Selección de Modo (Pantalla 2)
     document.querySelectorAll("#modesGrid .mode-card").forEach(card => {
       card.addEventListener("click", () => {
         document.querySelectorAll("#modesGrid .mode-card").forEach(c => c.classList.remove("selected"));
@@ -1444,7 +707,6 @@
       });
     });
 
-    // Selección de Minutos (Pantalla 2)
     document.querySelectorAll("#timeGrid .chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#timeGrid .chip-btn").forEach(b => b.classList.remove("selected"));
@@ -1453,61 +715,64 @@
       });
     });
 
-    // Adaptar ejercicio si choca con una molestia reportada
-    function adaptExercise(ex) {
-      const hasConflict = ex.avoidFor && ex.avoidFor.some(area => state.pains.includes(area));
-      if (hasConflict && ex.injurySwap) {
-        return {
-          ...ex,
-          name: `${ex.injurySwap.name} (Adaptado)`,
-          img: ex.injurySwap.img,
-          pos: ex.injurySwap.pos,
-          mov: ex.injurySwap.mov,
-          tip: ex.injurySwap.tip
-        };
-      }
-      return { ...ex };
-    }
-
-    // Construir Sesión Completa: Calentamiento (2) -> Central -> Estiramiento (1)
+    // Construir sesión desde la biblioteca de Supabase (Modo Libre)
     document.getElementById("btnStartSession").addEventListener("click", () => {
-      const modeObj = MODES_DB[state.mode];
-      let setsPerCentral = 2;
-      if (state.minutes === 20) setsPerCentral = 3;
-      if (state.minutes === 30) setsPerCentral = 4;
-      if (state.minutes === 45) setsPerCentral = 5;
+      let setsCount = 3;
+      if (state.minutes === 15) setsCount = 2;
+      if (state.minutes === 30) setsCount = 4;
+      if (state.minutes === 45) setsCount = 5;
+
+      const safeFilter = (ex) => {
+        if (state.pains.includes("Todo bien")) return true;
+        const avoid = ex.avoid_for || [];
+        return !avoid.some(area => state.pains.includes(area));
+      };
+
+      const warmups = state.catalog.filter(e => e.mode === "calentamiento" && safeFilter(e));
+      let central = state.catalog.filter(e => e.mode === state.mode && safeFilter(e));
+      if (central.length < 3) {
+        const extras = state.catalog.filter(e => e.mode === "calistenia" && safeFilter(e) && !central.includes(e));
+        central = [...central, ...extras].slice(0, 5);
+      }
+      const cooldowns = state.catalog.filter(e => (e.mode === "yoga" || e.mode === "estiramiento") && safeFilter(e)).slice(0, 1);
 
       const steps = [];
-
-      // 1. Calentamiento (2 ejercicios)
-      WARMUP_EXERCISES.forEach((w, i) => {
-        const adapted = adaptExercise(w);
+      warmups.slice(0, 2).forEach((w, i) => {
         steps.push({
-          ...adapted,
-          phaseLabel: `CALENTAMIENTO ${i + 1}/2`,
-          setsLog: Array.from({ length: adapted.sets }, () => ({ kg: 0, done: false }))
+          phaseLabel: `CALENTAMIENTO ${i + 1}/${Math.min(2, warmups.length)}`,
+          name: w.name, img: w.image_url, reps: w.default_reps, rest: w.default_rest,
+          useWeight: false, pos: w.pos, mov: w.mov, tip: w.tip,
+          easy: w.easy_name ? { name: w.easy_name, img: w.image_url, pos: w.easy_pos || w.pos, mov: w.easy_mov || w.mov, tip: w.tip } : null,
+          setsLog: [{ kg: 0, done: false }]
         });
       });
 
-      // 2. Fase Central
-      modeObj.exercises.forEach((ex, i) => {
-        const adapted = adaptExercise(ex);
+      central.forEach((ex, i) => {
         steps.push({
-          ...adapted,
-          phaseLabel: `FASE CENTRAL ${i + 1}/${modeObj.exercises.length}`,
-          sets: setsPerCentral,
-          setsLog: Array.from({ length: setsPerCentral }, () => ({ kg: adapted.defaultKg || 0, done: false }))
+          phaseLabel: `FASE CENTRAL ${i + 1}/${central.length}`,
+          name: ex.name, img: ex.image_url, reps: ex.default_reps, rest: ex.default_rest,
+          useWeight: !!ex.use_weight, pos: ex.pos, mov: ex.mov, tip: ex.tip,
+          easy: ex.easy_name ? { name: ex.easy_name, img: ex.image_url, pos: ex.easy_pos || ex.pos, mov: ex.easy_mov || ex.mov, tip: ex.tip } : null,
+          setsLog: Array.from({ length: setsCount }, () => ({ kg: 0, done: false }))
         });
       });
 
-      // 3. Estiramiento Final
-      const cool = adaptExercise(COOLDOWN_EXERCISE);
-      steps.push({
-        ...cool,
-        phaseLabel: "ESTIRAMIENTO FINAL",
-        setsLog: [{ kg: 0, done: false }]
+      cooldowns.forEach(c => {
+        steps.push({
+          phaseLabel: "ESTIRAMIENTO FINAL",
+          name: c.name, img: c.image_url, reps: c.default_reps, rest: 15,
+          useWeight: false, pos: c.pos, mov: c.mov, tip: c.tip,
+          setsLog: [{ kg: 0, done: false }]
+        });
       });
 
+      if (!steps.length) return alert("Cargando ejercicios... intenta de nuevo en 2 segundos.");
+
+      state.sessionLabel = state.mode.toUpperCase();
+      launchWorkoutSteps(steps);
+    });
+
+    function launchWorkoutSteps(steps) {
       state.sessionSteps = steps;
       state.stepIndex = 0;
       state.usingEasyScale = false;
@@ -1523,25 +788,32 @@
 
       renderStep();
       showScreen("screen-3");
-    });
+    }
 
-    // Renderizar Ejercicio Actual (1 a la vez)
     function renderStep() {
       const total = state.sessionSteps.length;
       const idx = state.stepIndex;
       const step = state.sessionSteps[idx];
-      const activeData = (state.usingEasyScale && step.easy) ? step.easy : step;
+      const active = (state.usingEasyScale && step.easy) ? step.easy : step;
 
       document.getElementById("stepCounter").textContent = `Movimiento ${idx + 1} de ${total}`;
       document.getElementById("progressBarFill").style.width = `${((idx + 1) / total) * 100}%`;
       document.getElementById("phaseBadge").textContent = step.phaseLabel;
-      document.getElementById("exercisePhoto").src = activeData.img;
-      document.getElementById("exerciseTitle").textContent = activeData.name;
+      document.getElementById("exercisePhoto").src = active.img;
+      document.getElementById("exerciseTitle").textContent = active.name;
       document.getElementById("retoText").textContent = `🎯 Reto: ${step.setsLog.length} × ${step.reps}`;
       document.getElementById("restText").textContent = `⏳ Descanso: ${step.rest}s`;
-      document.getElementById("guidePos").textContent = activeData.pos;
-      document.getElementById("guideMov").textContent = activeData.mov;
-      document.getElementById("guideTip").textContent = activeData.tip;
+      document.getElementById("guidePos").textContent = active.pos;
+      document.getElementById("guideMov").textContent = active.mov;
+      document.getElementById("guideTip").textContent = active.tip;
+
+      const noteBox = document.getElementById("coachNoteBox");
+      if (step.coachNote) {
+        noteBox.textContent = `📌 Nota de tu coach: ${step.coachNote}`;
+        noteBox.style.display = "block";
+      } else {
+        noteBox.style.display = "none";
+      }
 
       const scaleBtn = document.getElementById("btnToggleScale");
       if (step.easy) {
@@ -1560,12 +832,9 @@
         const row = document.createElement("div");
         row.className = `set-row ${sObj.done ? "done" : ""}`;
         row.innerHTML = `
-          <div class="set-info">
-            Serie ${sIdx + 1} de ${step.setsLog.length}
-            <small>Meta: ${step.reps}</small>
-          </div>
+          <div class="set-info">Serie ${sIdx + 1} de ${step.setsLog.length}<small>Meta: ${step.reps}</small></div>
           <div class="set-inputs">
-            ${step.useWeight ? `<input type="number" class="mini-input" min="0" value="${sObj.kg}" data-sidx="${sIdx}" title="Peso en kg" /> <span style="font-size:11px;color:var(--text-muted);">kg</span>` : ""}
+            ${step.useWeight ? `<input type="number" class="mini-input" min="0" value="${sObj.kg}" data-sidx="${sIdx}" /> <span style="font-size:11px;color:var(--text-muted);">kg</span>` : ""}
             <button type="button" class="check-btn" data-sidx="${sIdx}">✓</button>
           </div>
         `;
@@ -1584,11 +853,9 @@
           const wasDone = step.setsLog[sIdx].done;
           step.setsLog[sIdx].done = !wasDone;
           renderStep();
-
           if (!wasDone) {
             const allDone = step.setsLog.every(s => s.done);
-            const isLast = idx === total - 1;
-            if (!(allDone && isLast)) startRest(step.rest);
+            if (!(allDone && idx === total - 1)) startRest(step.rest);
           }
         });
       });
@@ -1612,7 +879,6 @@
       }
     });
 
-    // Cronómetro de Descanso
     function startRest(seconds) {
       clearInterval(state.restInterval);
       state.restLeft = seconds;
@@ -1636,51 +902,35 @@
       document.getElementById("restOverlay").classList.remove("active");
     }
 
-    document.getElementById("btnAdd15").addEventListener("click", () => {
-      state.restLeft += 15;
-      updateRestUI();
-    });
+    document.getElementById("btnAdd15").addEventListener("click", () => { state.restLeft += 15; updateRestUI(); });
     document.getElementById("btnSkipRest").addEventListener("click", closeRest);
 
-    // Pantalla 4: Cierre e Historial
     function finishSession() {
       clearInterval(state.workoutInterval);
       closeRest();
 
-      let totalSets = 0;
-      let doneSets = 0;
-      state.sessionSteps.forEach(st => {
-        st.setsLog.forEach(s => {
-          totalSets++;
-          if (s.done) doneSets++;
-        });
-      });
+      let totalSets = 0, doneSets = 0;
+      state.sessionSteps.forEach(st => st.setsLog.forEach(s => { totalSets++; if (s.done) doneSets++; }));
 
       const mins = Math.max(1, Math.round(state.elapsedSeconds / 60));
-      const modeName = MODES_DB[state.mode].label;
-
       document.getElementById("finishHeadline").textContent = `¡Excelente trabajo, ${state.name}!`;
       document.getElementById("statTime").textContent = `${mins} min`;
       document.getElementById("statSets").textContent = `${doneSets}/${totalSets}`;
-      document.getElementById("statMode").textContent = modeName.split(" ")[0];
+      document.getElementById("statMode").textContent = state.sessionLabel.slice(0, 10);
 
       const key = "coachfitpro_history";
       const prev = JSON.parse(localStorage.getItem(key) || "[]");
-      const entry = {
+      const updated = [{
         date: new Date().toLocaleDateString("es-CO", { day: "2-digit", month: "short" }),
-        mode: modeName,
+        mode: state.sessionLabel,
         detail: `${doneSets}/${totalSets} series • ${mins} min`
-      };
-      const updated = [entry, ...prev].slice(0, 6);
+      }, ...prev].slice(0, 6);
       localStorage.setItem(key, JSON.stringify(updated));
 
       document.getElementById("streakCount").textContent = `${updated.length} ${updated.length === 1 ? "sesión" : "sesiones"}`;
       document.getElementById("historyList").innerHTML = updated.map(h => `
         <div class="history-item">
-          <div class="history-item-top">
-            <span>${h.mode}</span>
-            <span style="color: var(--primary);">${h.date}</span>
-          </div>
+          <div class="history-item-top"><span>${h.mode}</span><span style="color:var(--primary);">${h.date}</span></div>
           <div class="history-item-sub">${h.detail}</div>
         </div>
       `).join("");
@@ -1688,7 +938,19 @@
       showScreen("screen-4");
     }
 
-    document.getElementById("btnGoMenuAgain").addEventListener("click", () => showScreen("screen-2"));
+    document.getElementById("btnGoMenuAgain").addEventListener("click", () => {
+      if (state.activeClient) showScreen("screen-client");
+      else showScreen("screen-2");
+    });
+
+    // Inicializar app
+    (async () => {
+      await loadCatalog();
+      const clientCodeParam = urlParams.get("cliente");
+      if (clientCodeParam) {
+        loadClientByCode(clientCodeParam);
+      }
+    })();
   </script>
 </body>
 </html>
