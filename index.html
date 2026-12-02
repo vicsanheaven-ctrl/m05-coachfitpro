@@ -17,6 +17,7 @@
       --text-muted: #94a3b8;
       --warning: #f59e0b;
       --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
       --radius: 16px;
     }
 
@@ -110,6 +111,64 @@
 
     .code-row { display: flex; gap: 8px; margin-top: 8px; }
 
+    /* Escáner de Foto de Máquinas */
+    .scanner-box {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+
+    .btn-scan {
+      width: 100%;
+      background: var(--primary);
+      color: #062118;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-scan:disabled { opacity: 0.65; cursor: wait; }
+
+    .scan-result {
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .scan-result.show { display: flex; }
+
+    .scan-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--surface-2);
+    }
+
+    .scan-error {
+      margin-top: 8px;
+      color: #fca5a5;
+      font-size: 12px;
+      display: none;
+    }
+    .scan-error.show { display: block; }
+
     .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip-btn {
       background: var(--surface); border: 2px solid transparent; color: var(--text);
@@ -146,7 +205,6 @@
       display: flex; justify-content: space-between; align-items: center;
     }
     .day-card:hover { border-color: var(--primary); }
-    .day-card.done-day { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.06); }
 
     .alert-box {
       background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.45);
@@ -175,7 +233,7 @@
       text-decoration: underline; cursor: pointer; margin-top: 12px; align-self: center;
     }
 
-    /* Tarjeta de Ejercicio con Video + Foto Respaldo + Explicación Debajo */
+    /* Tarjeta de Ejercicio */
     .progress-header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted);
@@ -360,16 +418,33 @@
 
         <div class="day-list" id="clientDaysList"></div>
 
-        <button type="button" class="btn-link" id="btnSwitchFreeMode">Armar rutina libre por máquinas y estilo</button>
+        <button type="button" class="btn-link" id="btnSwitchFreeMode">Armar rutina libre por máquinas o foto</button>
       </section>
 
-      <!-- PANTALLA 2: MÁQUINAS/EQUIPOS + ESTILO + SEMANA + MINUTOS -->
+      <!-- PANTALLA 2: ESCÁNER DE FOTO + MÁQUINAS + ESTILO + SEMANA -->
       <section id="screen-2" class="screen">
         <span class="step-badge">Configuración de Rutina • Paso 2</span>
         <h2 id="menuGreeting">¿Qué entrenamos hoy?</h2>
-        <p class="subtitle" id="dbStatusText">Selecciona tus máquinas/herramientas y estilo.</p>
+        <p class="subtitle" id="dbStatusText">Toma una foto a tus máquinas o selecciónalas abajo.</p>
 
         <div class="alert-box" id="injuryNotice"></div>
+
+        <!-- ESCÁNER IA CON CÁMARA -->
+        <div class="scanner-box">
+          <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:4px;">✨ DETECCIÓN INTELIGENTE DE EQUIPO</div>
+          <div style="font-size:12px; color:#cbd5e1; margin-bottom:10px;">Toma una foto a tus máquinas del gym o a tu espacio en casa y adaptamos la rutina automáticamente.</div>
+          <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+          <button type="button" class="btn-scan" id="btnScanPhoto">📷 Tomar o subir foto de mis máquinas</button>
+
+          <div class="scan-result" id="scanResultBox">
+            <img id="scanPreviewImg" class="scan-thumb" src="" alt="Vista previa" />
+            <div>
+              <strong style="color:var(--primary); display:block; margin-bottom:2px;">Equipo detectado:</strong>
+              <span id="scanSummaryText"></span>
+            </div>
+          </div>
+          <div class="scan-error" id="scanErrorBox"></div>
+        </div>
 
         <span class="field-label">Máquinas o herramientas disponibles hoy</span>
         <div class="chip-grid" id="equipGrid" style="margin-bottom:15px;">
@@ -437,7 +512,7 @@
         <button type="button" class="btn-link" id="btnBackProfile">Volver atrás</button>
       </section>
 
-      <!-- PANTALLA 3: VIDEO / FOTO + EXPLICACIÓN DEBAJO (1 MOVIMIENTO A LA VEZ) -->
+      <!-- PANTALLA 3: VIDEO / FOTO + EXPLICACIÓN DEBAJO -->
       <section id="screen-3" class="screen">
         <div class="progress-header">
           <span id="stepCounter">Movimiento 1 de 6</span>
@@ -522,6 +597,7 @@
   <script>
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const SCAN_ENDPOINT = `${SUPABASE_URL}/functions/v1/scan-gym-equipment`;
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const GYM_THEMES = {
@@ -588,9 +664,95 @@
       const { data, error } = await db.from("cf_exercises").select("*").order("created_at", { ascending: true });
       if (!error && data && data.length) {
         state.catalog = data;
-        document.getElementById("dbStatusText").textContent = `${data.length} ejercicios con video/foto y máquinas listos.`;
+        document.getElementById("dbStatusText").textContent = `${data.length} ejercicios listos. Toma una foto o elige tu equipo.`;
       }
     }
+
+    // COMPRIMIR FOTO Y ENVIAR A SUPABASE EDGE FUNCTION (scan-gym-equipment)
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Formato de imagen no soportado."));
+          img.onload = () => {
+            const maxDim = 1024;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+            const base64 = dataUrl.split(",")[1];
+            resolve({ base64, mimeType: "image/jpeg", dataUrl });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const eqButtons = document.querySelectorAll("#equipGrid .chip-btn");
+    function syncEquipmentChips() {
+      eqButtons.forEach(b => b.classList.toggle("selected", state.equipment.includes(b.dataset.eq)));
+    }
+
+    document.getElementById("btnScanPhoto").addEventListener("click", () => {
+      document.getElementById("photoFileInput").click();
+    });
+
+    document.getElementById("photoFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const btn = document.getElementById("btnScanPhoto");
+      const errBox = document.getElementById("scanErrorBox");
+      const resBox = document.getElementById("scanResultBox");
+
+      errBox.classList.remove("show");
+      btn.disabled = true;
+      btn.textContent = "⏳ Analizando tu foto con IA...";
+
+      try {
+        const { base64, mimeType, dataUrl } = await compressImageToBase64(file);
+        document.getElementById("scanPreviewImg").src = dataUrl;
+
+        const response = await fetch(SCAN_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY
+          },
+          body: JSON.stringify({ imageBase64: base64, mimeType })
+        });
+
+        const data = await response.json();
+        if (!response.ok || data.error) {
+          throw new Error(data.error || "No se pudo analizar la foto.");
+        }
+
+        const detected = Array.isArray(data.equipment) && data.equipment.length ? data.equipment : ["Peso corporal"];
+        state.equipment = detected;
+        syncEquipmentChips();
+
+        document.getElementById("scanSummaryText").textContent = `${data.summary} (${detected.join(", ")})`;
+        resBox.classList.add("show");
+      } catch (err) {
+        errBox.textContent = `⚠️ Error al escanear: ${err.message}`;
+        errBox.classList.add("show");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📷 Tomar o subir otra foto";
+        e.target.value = "";
+      }
+    });
 
     // Socio con plan de 1 a 4 semanas
     async function loadClientByCode(rawCode) {
@@ -648,7 +810,7 @@
       const box = document.getElementById("clientDaysList");
       const days = Object.keys(grouped);
       if (!days.length) {
-        box.innerHTML = `<div class="subtitle">Sin ejercicios asignados en la Semana ${state.clientWeek}. Puedes revisar otra semana o usar el modo libre.</div>`;
+        box.innerHTML = `<div class="subtitle">Sin ejercicios asignados en la Semana ${state.clientWeek}. Revisa otra semana o usa el escáner libre abajo.</div>`;
         return;
       }
 
@@ -701,7 +863,6 @@
       showScreen("screen-2");
     });
 
-    // Días por semana (Pantalla 1)
     document.querySelectorAll("#daysWeekGrid .chip-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#daysWeekGrid .chip-btn").forEach(b => b.classList.remove("selected"));
@@ -710,7 +871,6 @@
       });
     });
 
-    // Dolores (Pantalla 1)
     const painButtons = document.querySelectorAll("#painGrid .chip-btn");
     painButtons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -750,8 +910,6 @@
       else showScreen("screen-1");
     });
 
-    // Máquinas / Equipos (Pantalla 2)
-    const eqButtons = document.querySelectorAll("#equipGrid .chip-btn");
     eqButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         const eq = btn.dataset.eq;
@@ -762,7 +920,7 @@
           state.equipment = state.equipment.includes(eq) ? state.equipment.filter(x => x !== eq) : [...state.equipment, eq];
           if (!state.equipment.length) state.equipment = ["ALL"];
         }
-        eqButtons.forEach(b => b.classList.toggle("selected", state.equipment.includes(b.dataset.eq)));
+        syncEquipmentChips();
       });
     });
 
@@ -790,14 +948,12 @@
       });
     });
 
-    // Construir sesión filtrando por máquinas/equipos, estilo, semana y dolores
     document.getElementById("btnStartSession").addEventListener("click", () => {
       let setsCount = 3;
       if (state.minutes === 15) setsCount = 2;
       if (state.minutes === 30) setsCount = 4;
       if (state.minutes === 45) setsCount = 5;
 
-      // Progresión suave por semana (Semana 1 a 4)
       const weekBoost = state.week >= 3 ? 1 : 0;
 
       const safePain = (ex) => {
