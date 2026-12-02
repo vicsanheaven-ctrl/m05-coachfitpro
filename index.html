@@ -90,7 +90,7 @@
 
     .field-group { margin-bottom: 15px; }
     .field-label {
-      font-size: 12px; font-weight: 700; color: var(--text-muted);
+      font-size: 11px; font-weight: 800; color: var(--text-muted);
       text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; display: block;
     }
 
@@ -98,46 +98,55 @@
 
     .text-input {
       width: 100%; background: var(--surface); border: 2px solid var(--surface-2);
-      color: var(--text); padding: 12px 14px; border-radius: 12px;
-      font-size: 15px; font-weight: 600; outline: none;
+      color: var(--text); padding: 11px 13px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; outline: none;
     }
     .text-input:focus { border-color: var(--primary); }
 
     .code-box {
       background: var(--surface); border: 1px dashed var(--primary);
-      border-radius: 14px; padding: 12px; margin-bottom: 18px;
+      border-radius: 14px; padding: 12px; margin-bottom: 16px;
     }
 
     .code-row { display: flex; gap: 8px; margin-top: 8px; }
 
-    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
     .chip-btn {
       background: var(--surface); border: 2px solid transparent; color: var(--text);
-      padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 9px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .chip-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
     .chip-btn.pain-selected { border-color: var(--warning); background: var(--warning-soft); color: var(--warning); }
 
-    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 15px; }
     .mode-card {
-      background: var(--surface); border: 2px solid transparent; border-radius: 14px;
-      padding: 13px 12px; text-align: left; cursor: pointer; color: var(--text);
-      display: flex; flex-direction: column; gap: 4px;
+      background: var(--surface); border: 2px solid transparent; border-radius: 13px;
+      padding: 12px; text-align: left; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; gap: 3px;
     }
-    .mode-card .mode-icon { font-size: 21px; }
-    .mode-card strong { font-size: 14px; line-height: 1.2; }
+    .mode-card .mode-icon { font-size: 20px; }
+    .mode-card strong { font-size: 13px; line-height: 1.2; }
     .mode-card span { font-size: 11px; color: var(--text-muted); }
     .mode-card.selected { border-color: var(--primary); background: var(--primary-soft); }
 
-    .day-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 15px; }
+    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 15px; }
+
+    .week-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .week-btn {
+      background: var(--surface); border: 2px solid var(--surface-2); color: var(--text-muted);
+      padding: 8px 4px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .week-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    .day-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
     .day-card {
-      background: var(--surface); border: 2px solid var(--surface-2); border-radius: 14px;
-      padding: 14px; cursor: pointer; text-align: left; color: var(--text);
+      background: var(--surface); border: 2px solid var(--surface-2); border-radius: 13px;
+      padding: 13px; cursor: pointer; text-align: left; color: var(--text);
       display: flex; justify-content: space-between; align-items: center;
     }
     .day-card:hover { border-color: var(--primary); }
-
-    .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .day-card.done-day { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.06); }
 
     .alert-box {
       background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.45);
@@ -148,7 +157,7 @@
 
     .btn-primary {
       width: 100%; background: var(--primary); color: #062118; border: none;
-      padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 800;
+      padding: 15px; border-radius: 14px; font-size: 15px; font-weight: 800;
       cursor: pointer; margin-top: auto;
     }
     .btn-small {
@@ -166,7 +175,7 @@
       text-decoration: underline; cursor: pointer; margin-top: 12px; align-self: center;
     }
 
-    /* Tarjeta de Ejercicio */
+    /* Tarjeta de Ejercicio con Video + Foto Respaldo + Explicación Debajo */
     .progress-header {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted);
@@ -178,21 +187,34 @@
       background: var(--surface); border-radius: var(--radius); overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 14px;
     }
-    .photo-wrap { width: 100%; aspect-ratio: 4 / 3; background: #0b1220; position: relative; overflow: hidden; }
-    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .phase-pill {
-      position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.85);
-      color: var(--primary); border: 1px solid var(--primary); font-size: 11px;
-      font-weight: 800; padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+    .media-wrap {
+      width: 100%; aspect-ratio: 16 / 10; background: #0b1220;
+      position: relative; overflow: hidden;
     }
+    .media-wrap img,
+    .media-wrap video,
+    .media-wrap iframe {
+      width: 100%; height: 100%; object-fit: cover; border: 0; display: block;
+    }
+    .phase-pill {
+      position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.88);
+      color: var(--primary); border: 1px solid var(--primary); font-size: 10px;
+      font-weight: 800; padding: 4px 9px; border-radius: 999px; text-transform: uppercase; z-index: 2;
+    }
+    .equip-pill {
+      position: absolute; bottom: 10px; right: 10px; background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc; font-size: 10px; font-weight: 700;
+      padding: 4px 9px; border-radius: 8px; z-index: 2;
+    }
+
     .exercise-body { padding: 14px; }
-    .exercise-title { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
-    .reto-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .exercise-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .reto-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .reto-tag { background: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--primary); }
 
     .guide-box {
-      background: rgba(15, 23, 42, 0.55); border-radius: 12px; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.42; color: #e2e8f0;
     }
     .guide-tip { color: #a7f3d0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px; }
     .coach-note {
@@ -264,7 +286,7 @@
           <span id="brandTagline">Entrenamiento guiado</span>
         </div>
       </div>
-      <select class="gym-switcher" id="gymSwitcher" title="Cambiar Marca Blanca">
+      <select class="gym-switcher" id="gymSwitcher">
         <option value="default">CoachFitPRO</option>
         <option value="titan">Titan Bogotá</option>
         <option value="aura">Aura Studio</option>
@@ -273,22 +295,22 @@
     </header>
 
     <main>
-      <!-- PANTALLA 1: PERFIL O CÓDIGO DE CLIENTE -->
+      <!-- PANTALLA 1: INGRESO POR CÓDIGO O PERFIL -->
       <section id="screen-1" class="screen active">
         <div class="code-box">
-          <span style="font-size:12px; font-weight:800; color:var(--primary);">🔑 ¿TIENES CÓDIGO DE TU GIMNASIO?</span>
+          <span style="font-size:11px; font-weight:800; color:var(--primary);">🔑 CÓDIGO DE SOCIO DE TU GIMNASIO</span>
           <div class="code-row">
-            <input type="text" id="inputAccessCode" class="text-input" placeholder="Ej: JUAN-4821" style="padding:9px 12px; font-size:13px; text-transform:uppercase;" />
+            <input type="text" id="inputAccessCode" class="text-input" placeholder="Ej: CARLOS-1234" style="padding:9px 12px; font-size:13px; text-transform:uppercase;" />
             <button type="button" class="btn-small" id="btnLoadClientCode">Entrar</button>
           </div>
         </div>
 
-        <span class="step-badge">Modo Libre • Paso 1</span>
-        <h2>Entrena a tu ritmo y cuidando tu cuerpo</h2>
-        <p class="subtitle">Si no tienes código asignado, elige tus datos y entrena con nuestra biblioteca completa.</p>
+        <span class="step-badge">Plan Semanal / Mensual • Paso 1</span>
+        <h2>Entrena con las máquinas o equipos que tienes hoy</h2>
+        <p class="subtitle">Configura tu perfil en segundos o entra con tu código asignado.</p>
 
         <div class="field-group">
-          <span class="field-label">1. ¿Cómo te llamas y qué edad tienes? (13+)</span>
+          <span class="field-label">1. Tu nombre y edad (13+)</span>
           <div class="row-2">
             <input type="text" id="inputName" class="text-input" placeholder="Tu nombre" maxlength="25" />
             <input type="number" id="inputAge" class="text-input" placeholder="Edad" min="13" max="95" />
@@ -296,7 +318,18 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">2. ¿Tienes algún dolor o molestia hoy?</span>
+          <span class="field-label">2. ¿Cuántos días entrenas a la semana?</span>
+          <div class="grid-5" id="daysWeekGrid">
+            <button type="button" class="chip-btn" data-days="2">2d</button>
+            <button type="button" class="chip-btn selected" data-days="3">3d</button>
+            <button type="button" class="chip-btn" data-days="4">4d</button>
+            <button type="button" class="chip-btn" data-days="5">5d</button>
+            <button type="button" class="chip-btn" data-days="6">6d</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">3. ¿Tienes algún dolor o molestia hoy?</span>
           <div class="chip-grid" id="painGrid">
             <button type="button" class="chip-btn selected" data-pain="Todo bien">✅ Todo bien</button>
             <button type="button" class="chip-btn" data-pain="Hombros">⚠️ Hombros</button>
@@ -306,34 +339,59 @@
           </div>
         </div>
 
-        <button type="button" class="btn-primary" id="btnToMenu">Continuar al Menú →</button>
+        <button type="button" class="btn-primary" id="btnToMenu">Elegir Máquinas y Estilo →</button>
       </section>
 
-      <!-- PANTALLA 1B: RUTINA PERSONALIZADA DEL GIMNASIO (PARA CLIENTES QUE PAGAN) -->
+      <!-- PANTALLA 1B: PLAN SEMANAL/MENSUAL DEL SOCIO -->
       <section id="screen-client" class="screen">
-        <span class="step-badge">Plan Personalizado Activo</span>
+        <span class="step-badge">Plan Asignado por tu Gimnasio</span>
         <h2 id="clientWelcome">¡Hola!</h2>
-        <p class="subtitle" id="clientMeta">Elige el día de entrenamiento asignado por tu entrenador.</p>
+        <p class="subtitle" id="clientMeta">Selecciona la semana y el día para entrenar.</p>
 
         <div class="alert-box" id="clientPainAlert"></div>
 
-        <span class="field-label">Tus días de entrenamiento</span>
+        <span class="field-label">Selecciona la semana (Plan Mensual de 4 Semanas)</span>
+        <div class="week-tabs" id="clientWeekTabs">
+          <button type="button" class="week-btn active" data-w="1">Sem 1</button>
+          <button type="button" class="week-btn" data-w="2">Sem 2</button>
+          <button type="button" class="week-btn" data-w="3">Sem 3</button>
+          <button type="button" class="week-btn" data-w="4">Sem 4</button>
+        </div>
+
         <div class="day-list" id="clientDaysList"></div>
 
-        <button type="button" class="btn-link" id="btnSwitchFreeMode">También quiero explorar los 6 modos libres</button>
+        <button type="button" class="btn-link" id="btnSwitchFreeMode">Armar rutina libre por máquinas y estilo</button>
       </section>
 
-      <!-- PANTALLA 2: MENÚ DE 6 MODOS + TIEMPO -->
+      <!-- PANTALLA 2: MÁQUINAS/EQUIPOS + ESTILO + SEMANA + MINUTOS -->
       <section id="screen-2" class="screen">
-        <span class="step-badge">Modo Libre • Paso 2</span>
-        <h2 id="menuGreeting">¡Listo! ¿Qué modo activamos hoy?</h2>
-        <p class="subtitle" id="dbStatusText">Cargando biblioteca completa de ejercicios...</p>
+        <span class="step-badge">Configuración de Rutina • Paso 2</span>
+        <h2 id="menuGreeting">¿Qué entrenamos hoy?</h2>
+        <p class="subtitle" id="dbStatusText">Selecciona tus máquinas/herramientas y estilo.</p>
 
         <div class="alert-box" id="injuryNotice"></div>
 
-        <span class="field-label">Elige tu disciplina</span>
+        <span class="field-label">Máquinas o herramientas disponibles hoy</span>
+        <div class="chip-grid" id="equipGrid" style="margin-bottom:15px;">
+          <button type="button" class="chip-btn selected" data-eq="ALL">Todas las disponibles</button>
+          <button type="button" class="chip-btn" data-eq="Mancuernas">Mancuernas</button>
+          <button type="button" class="chip-btn" data-eq="Banco y Mancuernas">Banco + Mancuernas</button>
+          <button type="button" class="chip-btn" data-eq="Poleas / Cables">Poleas / Cables</button>
+          <button type="button" class="chip-btn" data-eq="Prensa de Piernas">Prensa Piernas</button>
+          <button type="button" class="chip-btn" data-eq="Máquina Smith">Máquina Smith</button>
+          <button type="button" class="chip-btn" data-eq="Peso corporal">Peso corporal</button>
+          <button type="button" class="chip-btn" data-eq="Colchoneta / Suelo">Colchoneta</button>
+          <button type="button" class="chip-btn" data-eq="Silla">Silla</button>
+        </div>
+
+        <span class="field-label">Estilo de entrenamiento</span>
         <div class="modes-grid" id="modesGrid">
-          <button type="button" class="mode-card selected" data-mode="militar">
+          <button type="button" class="mode-card selected" data-mode="gimnasio">
+            <span class="mode-icon">🏋️‍♂️</span>
+            <strong>Gimnasio / Máquinas</strong>
+            <span>Pesas, poleas, prensa, Smith</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="militar">
             <span class="mode-icon">🪖</span>
             <strong>Calistenia Militar</strong>
             <span>Fuerza y disciplina</span>
@@ -342,11 +400,6 @@
             <span class="mode-icon">🤸‍♂️</span>
             <strong>Calistenia Tradicional</strong>
             <span>Fuerza con tu peso</span>
-          </button>
-          <button type="button" class="mode-card" data-mode="gimnasio">
-            <span class="mode-icon">🏋️‍♂️</span>
-            <strong>Gimnasio / Pesas</strong>
-            <span>Con equipo y cargas</span>
           </button>
           <button type="button" class="mode-card" data-mode="boxeo">
             <span class="mode-icon">🥊</span>
@@ -365,7 +418,14 @@
           </button>
         </div>
 
-        <span class="field-label">¿Cuántos minutos tienes hoy?</span>
+        <span class="field-label">Semana del plan (1 a 4) y duración</span>
+        <div class="week-tabs" id="freeWeekTabs">
+          <button type="button" class="week-btn active" data-w="1">Semana 1</button>
+          <button type="button" class="week-btn" data-w="2">Semana 2</button>
+          <button type="button" class="week-btn" data-w="3">Semana 3</button>
+          <button type="button" class="week-btn" data-w="4">Semana 4</button>
+        </div>
+
         <div class="time-grid" id="timeGrid">
           <button type="button" class="chip-btn" data-mins="15">15 min</button>
           <button type="button" class="chip-btn selected" data-mins="20">20 min</button>
@@ -373,11 +433,11 @@
           <button type="button" class="chip-btn" data-mins="45">45 min</button>
         </div>
 
-        <button type="button" class="btn-primary" id="btnStartSession">Iniciar Entrenamiento →</button>
-        <button type="button" class="btn-link" id="btnBackProfile">Volver al inicio / código</button>
+        <button type="button" class="btn-primary" id="btnStartSession">Generar y Comenzar Rutina →</button>
+        <button type="button" class="btn-link" id="btnBackProfile">Volver atrás</button>
       </section>
 
-      <!-- PANTALLA 3: ENTRENAMIENTO GUIADO 1 A 1 -->
+      <!-- PANTALLA 3: VIDEO / FOTO + EXPLICACIÓN DEBAJO (1 MOVIMIENTO A LA VEZ) -->
       <section id="screen-3" class="screen">
         <div class="progress-header">
           <span id="stepCounter">Movimiento 1 de 6</span>
@@ -388,9 +448,10 @@
         </div>
 
         <div class="exercise-card">
-          <div class="photo-wrap">
+          <div class="media-wrap" id="mediaContainer">
             <img id="exercisePhoto" src="img/calentamiento.jpg" alt="Ejercicio guiado" onerror="this.src='img/calentamiento.jpg'" />
             <span class="phase-pill" id="phaseBadge">FASE 1</span>
+            <span class="equip-pill" id="equipBadge">Equipo</span>
           </div>
           <div class="exercise-body">
             <div class="exercise-title" id="exerciseTitle">Ejercicio</div>
@@ -419,12 +480,12 @@
       <section id="screen-4" class="screen">
         <span class="step-badge">¡Sesión Completada!</span>
         <h2 id="finishHeadline">¡Excelente trabajo!</h2>
-        <p class="subtitle">Tu constancia y progreso quedaron guardados en este dispositivo.</p>
+        <p class="subtitle">Tu sesión quedó registrada en tu plan.</p>
 
         <div class="streak-banner">
           <div>
-            <div style="font-size: 11px; color: var(--text-muted); font-weight: 800;">RACHA ACTIVA</div>
-            <div style="font-size: 15px; font-weight: 700; margin-top: 2px;">Entrenamientos completados</div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 800;">SESIONES COMPLETADAS</div>
+            <div style="font-size: 15px; font-weight: 700; margin-top: 2px;">Constancia acumulada</div>
           </div>
           <div class="streak-number" id="streakCount">1</div>
         </div>
@@ -432,13 +493,13 @@
         <div class="stats-grid">
           <div class="stat-card"><strong id="statTime">15 min</strong><span>Tiempo</span></div>
           <div class="stat-card"><strong id="statSets">12/12</strong><span>Series</span></div>
-          <div class="stat-card"><strong id="statMode">Plan</strong><span>Sesión</span></div>
+          <div class="stat-card"><strong id="statMode">Sem 1</strong><span>Etapa</span></div>
         </div>
 
         <span class="field-label">Historial reciente</span>
         <div class="history-list" id="historyList"></div>
 
-        <button type="button" class="btn-primary" id="btnGoMenuAgain">Volver al Menú</button>
+        <button type="button" class="btn-primary" id="btnGoMenuAgain">Continuar con mi Plan</button>
       </section>
     </main>
 
@@ -446,7 +507,7 @@
     <div class="rest-overlay" id="restOverlay">
       <span class="step-badge">Descanso Activo</span>
       <h2 style="font-size: 23px;">Respira y recupérate</h2>
-      <p class="subtitle" style="margin-bottom: 0;">Mantén buena postura para la siguiente serie.</p>
+      <p class="subtitle" style="margin-bottom: 0;">Prepárate para la siguiente serie con buena técnica.</p>
       <div class="timer-circle">
         <div class="timer-digits" id="restDigits">00:45</div>
         <span style="font-size: 11px; color: var(--text-muted);">segundos restantes</span>
@@ -459,12 +520,10 @@
   </div>
 
   <script>
-    // CONEXIÓN A TU SUPABASE
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // 1. MARCA BLANCA (?gym=nombre)
     const GYM_THEMES = {
       default: { name: "CoachFitPRO", tagline: "Tu gimnasio en el bolsillo", logo: "CF", primary: "#10b981", dark: "#059669", soft: "rgba(16, 185, 129, 0.14)" },
       titan:   { name: "Titan Gym Bogotá", tagline: "Fuerza y Alto Rendimiento", logo: "TG", primary: "#f59e0b", dark: "#d97706", soft: "rgba(245, 158, 11, 0.16)" },
@@ -496,16 +555,19 @@
       window.history.replaceState({}, "", url);
     });
 
-    // 2. ESTADO GLOBAL
     const state = {
       name: "",
       age: "",
+      daysPerWeek: 3,
       pains: ["Todo bien"],
-      mode: "militar",
+      equipment: ["ALL"],
+      mode: "gimnasio",
+      week: 1,
+      clientWeek: 1,
       minutes: 20,
       catalog: [],
       activeClient: null,
-      clientDaysMap: {},
+      clientRoutineRows: [],
       sessionLabel: "",
       sessionSteps: [],
       stepIndex: 0,
@@ -522,34 +584,25 @@
       window.scrollTo(0, 0);
     }
 
-    // Cargar catálogo completo desde Supabase
     async function loadCatalog() {
       const { data, error } = await db.from("cf_exercises").select("*").order("created_at", { ascending: true });
       if (!error && data && data.length) {
         state.catalog = data;
-        document.getElementById("dbStatusText").textContent = `Biblioteca conectada: ${data.length} ejercicios con foto real listos.`;
-      } else {
-        document.getElementById("dbStatusText").textContent = "Selecciona tu disciplina y tiempo disponible.";
+        document.getElementById("dbStatusText").textContent = `${data.length} ejercicios con video/foto y máquinas listos.`;
       }
     }
 
-    // Cargar cliente personalizado por código (?cliente=CODIGO)
+    // Socio con plan de 1 a 4 semanas
     async function loadClientByCode(rawCode) {
       const code = (rawCode || "").trim().toUpperCase();
-      if (!code) return alert("Escribe tu código de acceso.");
+      if (!code) return alert("Escribe tu código de socio.");
 
-      const { data: client, error } = await db
-        .from("cf_clients")
-        .select("*")
-        .eq("access_code", code)
-        .maybeSingle();
-
-      if (error || !client) {
-        return alert("No encontramos ese código. Verifica con tu entrenador.");
-      }
+      const { data: client, error } = await db.from("cf_clients").select("*").eq("access_code", code).maybeSingle();
+      if (error || !client) return alert("Código no encontrado. Verifica con tu gimnasio.");
 
       state.activeClient = client;
       state.name = client.name;
+      state.daysPerWeek = client.days_per_week || 3;
       if (client.gym_slug && GYM_THEMES[client.gym_slug]) applyGymTheme(client.gym_slug);
 
       const { data: rows } = await db
@@ -559,104 +612,103 @@
         .order("day_name", { ascending: true })
         .order("sort_order", { ascending: true });
 
-      const daysMap = {};
-      (rows || []).forEach(r => {
-        if (!r.cf_exercises) return;
-        if (!daysMap[r.day_name]) daysMap[r.day_name] = [];
-        daysMap[r.day_name].push(r);
-      });
-      state.clientDaysMap = daysMap;
-
+      state.clientRoutineRows = rows || [];
       document.getElementById("clientWelcome").textContent = `¡Hola, ${client.name}!`;
-      document.getElementById("clientMeta").textContent = `Objetivo: ${client.goal || "Entrenamiento personalizado"}`;
+      document.getElementById("clientMeta").textContent = `${state.daysPerWeek} días/sem • Meta: ${client.goal || "Entrenamiento"}`;
 
-      const alertBox = document.getElementById("clientPainAlert");
+      const pBox = document.getElementById("clientPainAlert");
       if (client.pains && client.pains.toLowerCase() !== "todo bien") {
-        alertBox.textContent = `🛡️ Cuidado activo registrado por tu coach: ${client.pains}`;
-        alertBox.classList.add("show");
+        pBox.textContent = `🛡️ Cuidado registrado por tu coach: ${client.pains}`;
+        pBox.classList.add("show");
       } else {
-        alertBox.classList.remove("show");
+        pBox.classList.remove("show");
       }
 
-      const listBox = document.getElementById("clientDaysList");
-      const dayNames = Object.keys(daysMap);
-
-      if (!dayNames.length) {
-        listBox.innerHTML = `<div class="subtitle">Tu entrenador aún no ha cargado ejercicios en tu plan. Mientras tanto puedes usar los modos libres abajo.</div>`;
-      } else {
-        listBox.innerHTML = dayNames.map(day => `
-          <button type="button" class="day-card" onclick="startClientDay('${day.replace(/'/g, "\\'")}')">
-            <div>
-              <strong style="display:block; font-size:15px;">${day}</strong>
-              <span style="font-size:12px; color:var(--text-muted);">${daysMap[day].length} ejercicios asignados</span>
-            </div>
-            <span style="color:var(--primary); font-weight:800;">Iniciar →</span>
-          </button>
-        `).join("");
-      }
-
+      renderClientWeekDays();
       showScreen("screen-client");
     }
 
-    window.startClientDay = function(dayName) {
-      const items = state.clientDaysMap[dayName] || [];
-      if (!items.length) return;
+    document.querySelectorAll("#clientWeekTabs .week-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#clientWeekTabs .week-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.clientWeek = Number(btn.dataset.w);
+        renderClientWeekDays();
+      });
+    });
 
-      const warmups = state.catalog.filter(e => e.mode === "calentamiento").slice(0, 1);
-      const steps = [];
-
-      warmups.forEach(w => {
-        steps.push({
-          phaseLabel: "CALENTAMIENTO",
-          name: w.name,
-          img: w.image_url,
-          reps: w.default_reps,
-          rest: w.default_rest,
-          useWeight: false,
-          pos: w.pos, mov: w.mov, tip: w.tip,
-          easy: w.easy_name ? { name: w.easy_name, img: w.image_url, pos: w.easy_pos || w.pos, mov: w.easy_mov || w.mov, tip: w.tip } : null,
-          setsLog: [{ kg: 0, done: false }]
-        });
+    function renderClientWeekDays() {
+      const weekRows = state.clientRoutineRows.filter(r => (r.week_number || 1) === state.clientWeek && r.cf_exercises);
+      const grouped = {};
+      weekRows.forEach(r => {
+        if (!grouped[r.day_name]) grouped[r.day_name] = [];
+        grouped[r.day_name].push(r);
       });
 
-      items.forEach((row, i) => {
+      const box = document.getElementById("clientDaysList");
+      const days = Object.keys(grouped);
+      if (!days.length) {
+        box.innerHTML = `<div class="subtitle">Sin ejercicios asignados en la Semana ${state.clientWeek}. Puedes revisar otra semana o usar el modo libre.</div>`;
+        return;
+      }
+
+      box.innerHTML = days.map(day => {
+        const safeDay = day.replace(/'/g, "\\'");
+        return `
+          <button type="button" class="day-card" onclick="startClientWeekDay('${safeDay}')">
+            <div>
+              <strong style="display:block; font-size:15px;">${day}</strong>
+              <span style="font-size:12px; color:var(--text-muted);">Semana ${state.clientWeek} • ${grouped[day].length} ejercicios</span>
+            </div>
+            <span style="color:var(--primary); font-weight:800;">Iniciar →</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.startClientWeekDay = function(dayName) {
+      const items = state.clientRoutineRows.filter(r => (r.week_number || 1) === state.clientWeek && r.day_name === dayName && r.cf_exercises);
+      if (!items.length) return;
+
+      const steps = items.map((row, i) => {
         const ex = row.cf_exercises;
-        steps.push({
-          phaseLabel: `${dayName} • ${i + 1}/${items.length}`,
+        return {
+          phaseLabel: `SEM ${state.clientWeek} • ${dayName} (${i + 1}/${items.length})`,
           name: ex.name,
+          equipment: ex.equipment || "Equipo",
           img: ex.image_url,
+          videoUrl: ex.video_url || "",
           reps: row.reps || ex.default_reps,
           rest: row.rest_seconds || ex.default_rest,
           useWeight: !!ex.use_weight,
           pos: ex.pos, mov: ex.mov, tip: ex.tip,
           coachNote: row.coach_note || "",
-          easy: ex.easy_name ? { name: ex.easy_name, img: ex.image_url, pos: ex.easy_pos || ex.pos, mov: ex.easy_mov || ex.mov, tip: ex.tip } : null,
+          easy: ex.easy_name ? { name: ex.easy_name, pos: ex.pos, mov: ex.mov, tip: ex.tip } : null,
           setsLog: Array.from({ length: row.sets || 3 }, () => ({ kg: 0, done: false }))
-        });
+        };
       });
 
-      state.sessionLabel = dayName;
-      launchWorkoutSteps(steps);
+      state.sessionLabel = `Sem ${state.clientWeek} - ${dayName}`;
+      launchWorkout(steps);
     };
 
-    // Botón código manual
     document.getElementById("btnLoadClientCode").addEventListener("click", () => {
       loadClientByCode(document.getElementById("inputAccessCode").value);
     });
 
     document.getElementById("btnSwitchFreeMode").addEventListener("click", () => {
-      document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! ¿Qué modo activamos hoy?`;
+      document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! (${state.daysPerWeek} días/sem)`;
       showScreen("screen-2");
     });
 
-    // Perfil guardado
-    const savedProfile = JSON.parse(localStorage.getItem("coachfitpro_profile") || "null");
-    if (savedProfile) {
-      state.name = savedProfile.name || "";
-      state.age = savedProfile.age || "";
-      document.getElementById("inputName").value = state.name;
-      document.getElementById("inputAge").value = state.age;
-    }
+    // Días por semana (Pantalla 1)
+    document.querySelectorAll("#daysWeekGrid .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#daysWeekGrid .chip-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state.daysPerWeek = Number(btn.dataset.days);
+      });
+    });
 
     // Dolores (Pantalla 1)
     const painButtons = document.querySelectorAll("#painGrid .chip-btn");
@@ -681,12 +733,11 @@
     document.getElementById("btnToMenu").addEventListener("click", () => {
       state.name = document.getElementById("inputName").value.trim() || "Atleta";
       state.age = document.getElementById("inputAge").value.trim();
-      localStorage.setItem("coachfitpro_profile", JSON.stringify({ name: state.name, age: state.age }));
-      document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! ¿Qué modo activamos hoy?`;
+      document.getElementById("menuGreeting").textContent = `¡Listo, ${state.name}! (${state.daysPerWeek} días/sem)`;
 
       const notice = document.getElementById("injuryNotice");
       if (!state.pains.includes("Todo bien")) {
-        notice.textContent = `🛡️ Protección activa: evitaremos ejercicios que carguen ${state.pains.join(", ")}.`;
+        notice.textContent = `🛡️ Evitaremos movimientos que carguen ${state.pains.join(", ")}.`;
         notice.classList.add("show");
       } else {
         notice.classList.remove("show");
@@ -699,11 +750,35 @@
       else showScreen("screen-1");
     });
 
+    // Máquinas / Equipos (Pantalla 2)
+    const eqButtons = document.querySelectorAll("#equipGrid .chip-btn");
+    eqButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const eq = btn.dataset.eq;
+        if (eq === "ALL") {
+          state.equipment = ["ALL"];
+        } else {
+          state.equipment = state.equipment.filter(x => x !== "ALL");
+          state.equipment = state.equipment.includes(eq) ? state.equipment.filter(x => x !== eq) : [...state.equipment, eq];
+          if (!state.equipment.length) state.equipment = ["ALL"];
+        }
+        eqButtons.forEach(b => b.classList.toggle("selected", state.equipment.includes(b.dataset.eq)));
+      });
+    });
+
     document.querySelectorAll("#modesGrid .mode-card").forEach(card => {
       card.addEventListener("click", () => {
         document.querySelectorAll("#modesGrid .mode-card").forEach(c => c.classList.remove("selected"));
         card.classList.add("selected");
         state.mode = card.dataset.mode;
+      });
+    });
+
+    document.querySelectorAll("#freeWeekTabs .week-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#freeWeekTabs .week-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.week = Number(btn.dataset.w);
       });
     });
 
@@ -715,64 +790,64 @@
       });
     });
 
-    // Construir sesión desde la biblioteca de Supabase (Modo Libre)
+    // Construir sesión filtrando por máquinas/equipos, estilo, semana y dolores
     document.getElementById("btnStartSession").addEventListener("click", () => {
       let setsCount = 3;
       if (state.minutes === 15) setsCount = 2;
       if (state.minutes === 30) setsCount = 4;
       if (state.minutes === 45) setsCount = 5;
 
-      const safeFilter = (ex) => {
+      // Progresión suave por semana (Semana 1 a 4)
+      const weekBoost = state.week >= 3 ? 1 : 0;
+
+      const safePain = (ex) => {
         if (state.pains.includes("Todo bien")) return true;
-        const avoid = ex.avoid_for || [];
-        return !avoid.some(area => state.pains.includes(area));
+        return !(ex.avoid_for || []).some(a => state.pains.includes(a));
       };
 
-      const warmups = state.catalog.filter(e => e.mode === "calentamiento" && safeFilter(e));
-      let central = state.catalog.filter(e => e.mode === state.mode && safeFilter(e));
-      if (central.length < 3) {
-        const extras = state.catalog.filter(e => e.mode === "calistenia" && safeFilter(e) && !central.includes(e));
-        central = [...central, ...extras].slice(0, 5);
-      }
-      const cooldowns = state.catalog.filter(e => (e.mode === "yoga" || e.mode === "estiramiento") && safeFilter(e)).slice(0, 1);
+      const matchEquip = (ex) => {
+        if (state.equipment.includes("ALL")) return true;
+        return state.equipment.includes(ex.equipment);
+      };
+
+      let pool = state.catalog.filter(e => e.mode === state.mode && matchEquip(e) && safePain(e));
+      if (!pool.length) pool = state.catalog.filter(e => matchEquip(e) && safePain(e));
+      if (!pool.length) pool = state.catalog.filter(e => safePain(e));
+      if (!pool.length) pool = state.catalog;
+
+      const warmups = state.catalog.filter(e => e.mode === "calentamiento" && safePain(e)).slice(0, 1);
+      const selectedCentral = pool.slice(0, Math.min(4, pool.length));
 
       const steps = [];
-      warmups.slice(0, 2).forEach((w, i) => {
+      warmups.forEach(w => {
         steps.push({
-          phaseLabel: `CALENTAMIENTO ${i + 1}/${Math.min(2, warmups.length)}`,
-          name: w.name, img: w.image_url, reps: w.default_reps, rest: w.default_rest,
-          useWeight: false, pos: w.pos, mov: w.mov, tip: w.tip,
-          easy: w.easy_name ? { name: w.easy_name, img: w.image_url, pos: w.easy_pos || w.pos, mov: w.easy_mov || w.mov, tip: w.tip } : null,
+          phaseLabel: `SEM ${state.week} • CALENTAMIENTO`,
+          name: w.name, equipment: w.equipment || "Movilidad",
+          img: w.image_url, videoUrl: w.video_url || "",
+          reps: w.default_reps, rest: w.default_rest, useWeight: false,
+          pos: w.pos, mov: w.mov, tip: w.tip,
+          easy: w.easy_name ? { name: w.easy_name, pos: w.pos, mov: w.mov, tip: w.tip } : null,
           setsLog: [{ kg: 0, done: false }]
         });
       });
 
-      central.forEach((ex, i) => {
+      selectedCentral.forEach((ex, i) => {
         steps.push({
-          phaseLabel: `FASE CENTRAL ${i + 1}/${central.length}`,
-          name: ex.name, img: ex.image_url, reps: ex.default_reps, rest: ex.default_rest,
-          useWeight: !!ex.use_weight, pos: ex.pos, mov: ex.mov, tip: ex.tip,
-          easy: ex.easy_name ? { name: ex.easy_name, img: ex.image_url, pos: ex.easy_pos || ex.pos, mov: ex.easy_mov || ex.mov, tip: ex.tip } : null,
-          setsLog: Array.from({ length: setsCount }, () => ({ kg: 0, done: false }))
+          phaseLabel: `SEM ${state.week} • EJERCICIO ${i + 1}/${selectedCentral.length}`,
+          name: ex.name, equipment: ex.equipment || "Equipo",
+          img: ex.image_url, videoUrl: ex.video_url || "",
+          reps: ex.default_reps, rest: ex.default_rest, useWeight: !!ex.use_weight,
+          pos: ex.pos, mov: ex.mov, tip: ex.tip,
+          easy: ex.easy_name ? { name: ex.easy_name, pos: ex.pos, mov: ex.mov, tip: ex.tip } : null,
+          setsLog: Array.from({ length: setsCount + weekBoost }, () => ({ kg: 0, done: false }))
         });
       });
 
-      cooldowns.forEach(c => {
-        steps.push({
-          phaseLabel: "ESTIRAMIENTO FINAL",
-          name: c.name, img: c.image_url, reps: c.default_reps, rest: 15,
-          useWeight: false, pos: c.pos, mov: c.mov, tip: c.tip,
-          setsLog: [{ kg: 0, done: false }]
-        });
-      });
-
-      if (!steps.length) return alert("Cargando ejercicios... intenta de nuevo en 2 segundos.");
-
-      state.sessionLabel = state.mode.toUpperCase();
-      launchWorkoutSteps(steps);
+      state.sessionLabel = `Sem ${state.week} • ${state.mode.toUpperCase()}`;
+      launchWorkout(steps);
     });
 
-    function launchWorkoutSteps(steps) {
+    function launchWorkout(steps) {
       state.sessionSteps = steps;
       state.stepIndex = 0;
       state.usingEasyScale = false;
@@ -790,6 +865,30 @@
       showScreen("screen-3");
     }
 
+    function renderMediaBox(step) {
+      const container = document.getElementById("mediaContainer");
+      const vUrl = (step.videoUrl || "").trim();
+      let mediaHtml = `<img id="exercisePhoto" src="${step.img || "img/calentamiento.jpg"}" alt="${step.name}" onerror="this.src='img/calentamiento.jpg'" />`;
+
+      if (vUrl.includes("youtube.com/watch") || vUrl.includes("youtu.be/") || vUrl.includes("youtube.com/shorts/")) {
+        let vidId = "";
+        if (vUrl.includes("v=")) vidId = vUrl.split("v=")[1].split("&")[0];
+        else if (vUrl.includes("shorts/")) vidId = vUrl.split("shorts/")[1].split("?")[0];
+        else if (vUrl.includes("youtu.be/")) vidId = vUrl.split("youtu.be/")[1].split("?")[0];
+        if (vidId) {
+          mediaHtml = `<iframe src="https://www.youtube.com/embed/${vidId}?autoplay=1&mute=1&loop=1&playlist=${vidId}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        }
+      } else if (vUrl) {
+        mediaHtml = `<video src="${vUrl}" poster="${step.img || "img/calentamiento.jpg"}" autoplay loop muted playsinline controls></video>`;
+      }
+
+      container.innerHTML = `
+        ${mediaHtml}
+        <span class="phase-pill" id="phaseBadge">${step.phaseLabel}</span>
+        <span class="equip-pill" id="equipBadge">${step.equipment}</span>
+      `;
+    }
+
     function renderStep() {
       const total = state.sessionSteps.length;
       const idx = state.stepIndex;
@@ -798,8 +897,9 @@
 
       document.getElementById("stepCounter").textContent = `Movimiento ${idx + 1} de ${total}`;
       document.getElementById("progressBarFill").style.width = `${((idx + 1) / total) * 100}%`;
-      document.getElementById("phaseBadge").textContent = step.phaseLabel;
-      document.getElementById("exercisePhoto").src = active.img;
+
+      renderMediaBox(step);
+
       document.getElementById("exerciseTitle").textContent = active.name;
       document.getElementById("retoText").textContent = `🎯 Reto: ${step.setsLog.length} × ${step.reps}`;
       document.getElementById("restText").textContent = `⏳ Descanso: ${step.rest}s`;
@@ -809,7 +909,7 @@
 
       const noteBox = document.getElementById("coachNoteBox");
       if (step.coachNote) {
-        noteBox.textContent = `📌 Nota de tu coach: ${step.coachNote}`;
+        noteBox.textContent = `📌 Nota del coach: ${step.coachNote}`;
         noteBox.style.display = "block";
       } else {
         noteBox.style.display = "none";
@@ -820,7 +920,7 @@
         scaleBtn.style.display = "block";
         scaleBtn.classList.toggle("active-scale", state.usingEasyScale);
         scaleBtn.textContent = state.usingEasyScale
-          ? "↩️ Volver a la versión estándar"
+          ? "↩️ Volver al ejercicio normal"
           : "⚡ Me cuesta / Cambiar a versión más fácil (Escala)";
       } else {
         scaleBtn.style.display = "none";
@@ -913,10 +1013,10 @@
       state.sessionSteps.forEach(st => st.setsLog.forEach(s => { totalSets++; if (s.done) doneSets++; }));
 
       const mins = Math.max(1, Math.round(state.elapsedSeconds / 60));
-      document.getElementById("finishHeadline").textContent = `¡Excelente trabajo, ${state.name}!`;
+      document.getElementById("finishHeadline").textContent = `¡Excelente trabajo, ${state.name || "Atleta"}!`;
       document.getElementById("statTime").textContent = `${mins} min`;
       document.getElementById("statSets").textContent = `${doneSets}/${totalSets}`;
-      document.getElementById("statMode").textContent = state.sessionLabel.slice(0, 10);
+      document.getElementById("statMode").textContent = `Sem ${state.activeClient ? state.clientWeek : state.week}`;
 
       const key = "coachfitpro_history";
       const prev = JSON.parse(localStorage.getItem(key) || "[]");
@@ -927,7 +1027,7 @@
       }, ...prev].slice(0, 6);
       localStorage.setItem(key, JSON.stringify(updated));
 
-      document.getElementById("streakCount").textContent = `${updated.length} ${updated.length === 1 ? "sesión" : "sesiones"}`;
+      document.getElementById("streakCount").textContent = `${updated.length}`;
       document.getElementById("historyList").innerHTML = updated.map(h => `
         <div class="history-item">
           <div class="history-item-top"><span>${h.mode}</span><span style="color:var(--primary);">${h.date}</span></div>
@@ -943,13 +1043,10 @@
       else showScreen("screen-2");
     });
 
-    // Inicializar app
     (async () => {
       await loadCatalog();
-      const clientCodeParam = urlParams.get("cliente");
-      if (clientCodeParam) {
-        loadClientByCode(clientCodeParam);
-      }
+      const codeParam = urlParams.get("cliente");
+      if (codeParam) loadClientByCode(codeParam);
     })();
   </script>
 </body>
